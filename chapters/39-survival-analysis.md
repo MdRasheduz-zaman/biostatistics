@@ -16,6 +16,18 @@ survival analysis from those who merely run the software.
 
 ---
 
+<details>
+<summary>🧬 <b>Biology primer</b> — time-to-event and censoring (new to the biology? expand this)</summary>
+
+- **Time-to-event (survival) data.** Instead of "did it happen?", you measure *how long until* an event — death, relapse, tumor progression, recovery, device failure.
+- **Censoring.** Often the event hasn't happened yet when the study ends, or a patient drops out. You then know only that they survived *at least* this long — partial information that must not be thrown away.
+- **Hazard.** The instantaneous risk of the event right now, given survival so far. A **hazard ratio** of 0.5 means roughly half the instantaneous risk — protective if the event is death, but harmful if the event is *recovery*.
+- **Why ordinary methods fail.** You can't just average survival times (censored patients have no final time) or run a t-test — which is exactly why survival-specific methods exist.
+
+</details>
+
+---
+
 ## 🎯 The Big Picture
 
 Study time-to-death for cancer patients:
@@ -158,9 +170,13 @@ error to catch.
 ## ✅ Check Your Understanding
 
 **Q1.** Why can't we simply exclude patients still alive when the study ends?
+
 **Q2.** What information do we still obtain from a censored observation?
+
 **Q3.** If a genotype has a hazard ratio of 0.5, what does that mean biologically?
+
 **Q4.** Why is hazard not the same as probability?
+
 **Q5.** In a mosquito infection experiment, give reasonable definitions of Event,
 Time, and Censoring.
 
@@ -168,16 +184,16 @@ Time, and Censoring.
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"That would bias our claim. They are valid observations."* —
+> **Q1 — Sample answer:** *"That would bias our claim. They are valid observations."* —
 > **✔ Correct.** The deeper reason: those patients carry information ($T > t$).
 Dropping long survivors **systematically biases survival downward** — *informative
 loss of data.*
 
-> **Q2 — Learner:** *"We know the event hasn't happened yet, but not when it
+> **Q2 — Sample answer:** *"We know the event hasn't happened yet, but not when it
 > eventually will."* — **✔ Perfect.** A censored observation contributes $T > t$ —
 partial information that survival methods are designed to use efficiently.
 
-> **Q3 — Learner:** *"The genotype halves the negative impact compared to not having
+> **Q3 — Sample answer:** *"The genotype halves the negative impact compared to not having
 > it."*
 
 **Assessment — ✔ Almost; sharpen it.** $HR = 0.5$ means *the instantaneous event
@@ -186,16 +202,16 @@ event: if the event is **death**, $HR = 0.5$ is **protective**; if the event is
 **recovery**, $HR = 0.5$ means **slower recovery.** The hazard ratio itself is
 neutral until you name the event.
 
-> **Q4 — Learner:** *"Hazard is the instantaneous risk of the event; hazard =
+> **Q4 — Sample answer:** *"Hazard is the instantaneous risk of the event; hazard =
 > baseline hazard × effect of predictors. It is not probability."* — **✔ Excellent.**
 Exactly. Probability *accumulates* over time; hazard is the instantaneous *rate*
 right now (the bucket's inflow vs. its water level).
 
-> **Q5 — Learner:** *"Event = mosquito death; Time = time to death; Censoring =
+> **Q5 — Sample answer:** *"Event = mosquito death; Time = time to death; Censoring =
 > mosquitoes alive at the end."* — **✔ Perfect.** That's exactly how many vector-
 biology survival studies are set up.
 
-**Examiner's note.** You consistently reason from biological intuition rather than
+**Takeaway.** You consistently reason from biological intuition rather than
 memorized definitions — exactly right for the two hard ideas here. The one
 refinement: state the HR as a *rate* ratio and tie its meaning to the *event
 definition* (protective vs. slower recovery). Censoring and hazard are the two

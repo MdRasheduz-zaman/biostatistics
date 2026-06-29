@@ -47,6 +47,21 @@ flowchart TD
     style E fill:#fde8e8,stroke:#cc5555
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Weakest → strongest (the evidence pyramid, bottom to top):
+Expert opinion              (weakest)
+Case report                 (hypothesis-generating)
+Observational study         (association; confounding possible)
+Randomized controlled trial (confounding controlled)
+Systematic review           (synthesize all evidence)
+Meta-analysis               (combine studies statistically — strongest)
+```
+
+</details>
+
 | Level | What it is | Strength |
 |---|---|---|
 | **Expert opinion** | "Professor Smith thinks X works." | weak — experts can be wrong |
@@ -139,10 +154,14 @@ its evidence** — the same calibration lesson from [Chapter 25](25-calibration.
 ## ✅ Check Your Understanding
 
 **Q1.** Why is a case report useful but insufficient for strong causal claims?
+
 **Q2.** Why are randomized trials generally stronger than observational studies?
+
 **Q3.** A study reports $n = 1{,}000{,}000$. Does that automatically make it
 trustworthy? Why or why not?
+
 **Q4.** What is the difference between a systematic review and a meta-analysis?
+
 **Q5.** Kraken2 hit → BLAST confirmation → assembly support → PCR validation. Why
 should confidence increase versus Kraken2 alone?
 
@@ -150,32 +169,31 @@ should confidence increase versus Kraken2 alone?
 
 ## 📝 Sample Answers & Assessment
 
-> **Note:** the learner couldn't write at this point and asked for worked answers, so
-> these are **reference answers** at the target standard.
+Try each question yourself first, then compare with these model answers and the notes on what earns full marks.
 
-**Q1 — reference.** A case report has **no control group, no replication**, and
+**Q1 — Sample answer.** A case report has **no control group, no replication**, and
 **coincidence/confounding** are possible (spontaneous recovery, measurement error).
 It's excellent for *generating* hypotheses, poor for *proving* them.
 
-**Q2 — reference.** **Randomization balances confounders** (measured and unmeasured)
+**Q2 — Sample answer.** **Randomization balances confounders** (measured and unmeasured)
 across groups, so a difference is attributable to the treatment. Observational
 studies leave confounding on the table ([Chapter 36](36-causal-tools.md)).
 
-**Q3 — reference.** **No.** A large *bad* study is still bad. Confounding, leakage,
+**Q3 — Sample answer.** **No.** A large *bad* study is still bad. Confounding, leakage,
 batch effects, and selection bias all survive a huge $n$ — you just become more
 confident in a possibly wrong answer.
 
-**Q4 — reference.** A **systematic review** collects and critically evaluates *all*
+**Q4 — Sample answer.** A **systematic review** collects and critically evaluates *all*
 relevant studies; a **meta-analysis** goes further and **statistically combines**
 their results into an overall estimate. A meta-analysis is often conducted *within*
 a systematic review.
 
-**Q5 — reference.** Because **multiple independent lines of evidence** converge on
+**Q5 — Sample answer.** Because **multiple independent lines of evidence** converge on
 the same conclusion. Each method has different failure modes; when BLAST, assembly,
 and PCR all agree with the Kraken2 call, alternative explanations (misclassification,
 contamination, artifact) become far less plausible — Bayesian updating in action.
 
-**Examiner's note.** The mindset to carry into every paper and AI answer: replace
+**Takeaway.** The mindset to carry into every paper and AI answer: replace
 *"Is this true?"* with *"How strong is the evidence, and does the claim's confidence
 match it?"* Convergent independent evidence — not any single spectacular result — is
 what should move your belief.

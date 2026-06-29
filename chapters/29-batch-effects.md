@@ -14,6 +14,19 @@ more important than any single statistical test.
 
 ---
 
+<details>
+<summary>🧬 <b>Biology primer</b> — how sequencing is physically run (new to the biology? expand this)</summary>
+
+- **Library prep.** Before sequencing, each sample is chemically processed into a "library." Reagent lots, technicians, and days all introduce small technical differences.
+- **Run / flow cell / lane.** Sequencing happens on a physical chip (a *flow cell*); one *run* processes one or more samples. Different runs, machines, or dates can shift the data systematically.
+- **Multiplexing.** Tagging several samples so they can share one flow cell. *Not* multiplexing — running each sample on its own flow cell — means sample and machine-run are perfectly entangled.
+- **Pool.** Many specimens combined into one sample (e.g., 20 mosquitoes ground together). A pool is one sequencing sample, not 20 independent ones.
+- **Why this chapter cares.** When a technical grouping (run, date, lab, flow cell) lines up with the biological comparison, you can't tell signal from machinery — that confounding is the *batch effect*.
+
+</details>
+
+---
+
 ## 🎯 The Big Picture
 
 Every measurement mixes two things:
@@ -56,6 +69,17 @@ flowchart TD
     D -. "perfectly correlated<br/>(confounded)" .- B
     style B fill:#fde8e8,stroke:#cc5555
 ```
+
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Disease status            → Gene expression
+Batch (run / date / lab)  → Gene expression
+Disease status ┈ perfectly correlated (confounded) ┈ Batch
+```
+
+</details>
 
 When all healthy samples sit in one batch and all disease samples in another,
 **disease and batch are perfectly correlated** — statistically **impossible to
@@ -105,10 +129,9 @@ that's a loud warning that the dominant variation is technical.
 
 ## 🔬 Case Study — a real mosquito virome design
 
-A real scenario from this course's learner: a mosquito commensal-virome project
-with **5 samples** (each a pool of 20 mosquitoes, same species), collected at **5
-different time points**, each sequenced on **its own ONT flow cell, with no
-multiplexing.**
+A real-world scenario: a mosquito commensal-virome project with **5 samples**
+(each a pool of 20 mosquitoes, same species), collected at **5 different time
+points**, each sequenced on **its own ONT flow cell, with no multiplexing.**
 
 Here **sample = time point = flow cell** are all perfectly aligned — batch is
 maximally confounded with any biological comparison. If a downstream classifier or
@@ -178,15 +201,21 @@ not as proof of biology.
 
 **Batch effects.**
 **Q1.** What is a batch effect?
+
 **Q2.** All disease samples sequenced in January, all healthy in June — why is this
 problematic?
+
 **Q3.** A model achieves 99% accuracy. How could batch effects explain this?
+
 **Q4.** Which is better — correcting batch effects later, or preventing them through
 good design?
 
 **Signal vs. noise.**
+
 **Q5.** In your own words, what is the difference between signal and noise?
+
 **Q6.** Can an ML model achieve high accuracy by learning noise? Why?
+
 **Q7.** Complete: *"Scientific inference is fundamentally the process of separating
 ________ from noise."*
 
@@ -194,15 +223,15 @@ ________ from noise."*
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"A batch effect arises from technical grouping of samples — so
+> **Q1 — Sample answer:** *"A batch effect arises from technical grouping of samples — so
 > it's technical rather than biological."* — **✔ Correct.** Essentially the definition.
 
-> **Q2 — Learner:** *"A confounding time effect. We should have both healthy and
+> **Q2 — Sample answer:** *"A confounding time effect. We should have both healthy and
 > disease samples at both time points. As is, the result might be from the time
 > difference, not biology."* — **✔ Excellent.** You named **time as a confounder**
 immediately — exactly the reviewer's point.
 
-> **Q3 — Learner:** *"Accuracy arises from anything that helps prediction, and batch
+> **Q3 — Sample answer:** *"Accuracy arises from anything that helps prediction, and batch
 > effects can help. 99% accuracy may arise perfectly from the batch effect."*
 
 **Assessment — ✔ Excellent (and senior-level).** The key insight: *the model
@@ -210,26 +239,26 @@ doesn't care whether the signal is biological, technical, contamination, batch, 
 leakage — only whether it improves prediction.* Many biologists never internalize
 this.
 
-> **Q4 — Learner:** *"B. Preventing. Damage control is damage control — it comes
+> **Q4 — Sample answer:** *"B. Preventing. Damage control is damage control — it comes
 > after the accident."* — **✔ Correct.** Good design beats post-hoc correction
 almost always.
 
-> **Q5 — Learner:** *"Signal is the pattern we're interested in; signal and noise are
+> **Q5 — Sample answer:** *"Signal is the pattern we're interested in; signal and noise are
 > integrated in the observed data."*
 
 **Assessment — ✔ Correct.** Sharper: *signal is the part of the data generated by
 the process we care about* — and the durable model is **Observed = Signal +
 Noise.**
 
-> **Q6 — Learner:** *"Yes. If noise helps predicting, an ML model can hit high
+> **Q6 — Sample answer:** *"Yes. If noise helps predicting, an ML model can hit high
 > accuracy by learning noise — e.g., batch, lab, handling, environment — rather than
 > the real variables."* — **✔ Perfect.** This is the omics-ML crisis in one
 sentence: 95–99% accuracy that encodes batch, not biology.
 
-> **Q7 — Learner:** *"Signal."* — **✔ Correct.** Scientific inference = separating
+> **Q7 — Sample answer:** *"Signal."* — **✔ Correct.** Scientific inference = separating
 signal from noise.
 
-**Examiner's note.** The idea you've locked in — *noise is not random garbage; it
+**Takeaway.** The idea you've locked in — *noise is not random garbage; it
 can be highly predictive* — is one many researchers never fully grasp. It reframes
 "high accuracy" from a trophy into a question: *signal or artifact?* Combined with
 your batch-design instincts, this is exactly the judgment that keeps technical

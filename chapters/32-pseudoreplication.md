@@ -13,10 +13,21 @@ fake — statistical significance.
 
 ---
 
+<details>
+<summary>🧬 <b>Biology primer</b> — reads, organisms, and the experimental unit (new to the biology? expand this)</summary>
+
+- **Read.** One short DNA/RNA string from a sequencer. A single sample yields millions of reads — but they all come from the *same* biological material.
+- **Experimental unit.** The thing that was independently assigned to a condition: the mosquito, the patient, the plot. That — not the read, cell, or pixel — is what your sample size should count.
+- **Why reads aren't replicates.** 100,000 reads from one mosquito are 100,000 correlated measurements of *one* organism, not 100,000 independent samples of the population. Treating them as independent is the error this chapter is about.
+
+</details>
+
+---
+
 ## 🎯 The Big Picture
 
 Five mosquito pools, 20 mosquitoes each, sequenced to **5,000,000 reads** total. A
-student announces "$n = 5{,}000{,}000$!" A statistician faints. Why? **Reads are
+student announces "n = 5,000,000!" A statistician faints. Why? **Reads are
 not independent biological samples.** The biological units are the 5 pools, so for
 biological inference $n = 5$.
 
@@ -142,9 +153,13 @@ a fake $n$.
 ## ✅ Check Your Understanding
 
 **Q1.** Define pseudoreplication in your own words.
+
 **Q2.** One mosquito pool, 2,000,000 reads — what is the biological sample size?
+
 **Q3.** Why can pseudoreplication lead to artificially small *p*-values?
+
 **Q4.** In a virome study, what are the most natural biological replicates?
+
 **Q5.** Complete: *"One million measurements from one sample do not equal one
 million ________."*
 
@@ -152,17 +167,17 @@ million ________."*
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"Miscounting correlated observations as independent
+> **Q1 — Sample answer:** *"Miscounting correlated observations as independent
 > experimental units. Independent observations ≠ experimental units. E.g., 1,000
 > identical twins are really 500 independent units, since each pair isn't
 > independent."* — **✔ Excellent.** Essentially the definition, and the twin example
 nails the intuition: 1,000 observations, but not 1,000 independent units, because
 twins share genetics and environment.
 
-> **Q2 — Learner:** *"1."* — **✔ Correct.** No matter how many reads, contigs, or how
+> **Q2 — Sample answer:** *"1."* — **✔ Correct.** No matter how many reads, contigs, or how
 much coverage — $n = 1$ for biological inference.
 
-> **Q3 — Learner:** *"Because we artificially incorporate many samples; more samples
+> **Q3 — Sample answer:** *"Because we artificially incorporate many samples; more samples
 > → more power."*
 
 **Assessment — ✔ Correct, worth sharpening.** *P*-values are heavily driven by
@@ -170,14 +185,14 @@ sample size. Pretend $n = 2{,}000{,}000$ instead of $n = 1$ and the estimated
 uncertainty collapses toward zero — **SE ↓, CI ↓, *p*-value ↓** — even though the
 biology became no more certain. The significance is manufactured by the fake $n$.
 
-> **Q4 — Learner:** *"Mosquito pools."* — **✔ Correct.** Pools 1–5 are the natural
+> **Q4 — Sample answer:** *"Mosquito pools."* — **✔ Correct.** Pools 1–5 are the natural
 biological replicates.
 
-> **Q5 — Learner:** *"experimental units."* — **✔ Perfect.** (The original aphorism
+> **Q5 — Sample answer:** *"experimental units."* — **✔ Perfect.** (The original aphorism
 says "...one million *samples*," but "experimental units" captures the same — and
 arguably more precise — idea.)
 
-**Examiner's note.** The twin example shows you've internalized the *mechanism*, not
+**Takeaway.** The twin example shows you've internalized the *mechanism*, not
 just the term. The one refinement: be explicit that the inflated $n$ **collapses the
 standard error**, which is *why* the *p*-value shrinks. When the structure of the
 data creates correlation, the cure is to model it — which is exactly where the next

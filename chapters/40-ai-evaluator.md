@@ -111,6 +111,17 @@ flowchart LR
     style C fill:#fde8e8,stroke:#cc5555
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+B: precise + complete (★ best)
+   → A: correct but brief
+      → C: hype + opinion, less direct (★ worst)
+```
+
+</details>
+
 ---
 
 ## ⚠️ Common Misconceptions
@@ -170,14 +181,21 @@ Evaluate each claim as **Correct**, **Incorrect**, or **Context Needed**, with a
 one-sentence reviewer justification:
 
 **S1.** "All mutations are harmful."
+
 **S2.** "Most human genetic variation is caused by mutations."
+
 **S3.** "Nanopore sequencing can produce reads exceeding 100 kb."
+
 **S4.** "A classifier with 95% accuracy is better than one with 90% accuracy."
 
 And four reviewer prompts (the "interview round"):
+
 **Q1.** A model has 99% accuracy — is it suitable for deployment?
+
 **Q2.** "100× coverage is always better than 30×." Evaluate.
+
 **Q3.** A treatment cut mortality from 2% to 1%. Is that negligible?
+
 **Q4.** Rank two answers to a biology question, one merely correct, one correct +
 nuanced.
 
@@ -185,14 +203,15 @@ nuanced.
 
 ## 📝 Sample Answers & Assessment
 
-These are a **learner's real answers** to the interview round — strong reasoning,
-graded by a senior-reviewer standard whose recurring note is *style*, not science.
+Work through the interview round yourself first. Below are **model answers** held
+to a senior-reviewer standard whose recurring note is *style*, not science: the
+reasoning is the easy part — saying it precisely is the skill.
 
-> **Q1 — Learner:** *"99% accuracy is good, but we must confirm class imbalance,
+> **Q1 — Sample answer:** *"99% accuracy is good, but we must confirm class imbalance,
 > generalization, dataset leakage, taxonomic bias, reference diversity, and
 > overfitting before deployment."*
 
-**Assessment — 9.5/10.** Exactly the instincts of someone who has worked with real
+**Assessment.** Exactly the instincts of someone who has worked with real
 classifiers. The upgrade is concision and targeting the word *"deployment"* (a much
 stronger claim than "performed well"):
 
@@ -200,11 +219,11 @@ stronger claim than "performed well"):
 > readiness; class balance, external validation, robustness, error types, and
 > operational requirements are needed."*
 
-> **Q2 — Learner:** *"Better depth is generally better, but it depends whether we're
+> **Q2 — Sample answer:** *"Better depth is generally better, but it depends whether we're
 > comparing the same sample or replicates; 30× can yield more reads for a complex
 > metagenome."*
 
-**Assessment — 7.5/10 (the weakest of the set).** The "it depends" instinct is
+**Assessment.** The "it depends" instinct is
 right, but the answer drifted toward comparing different samples. The real flaw is
 the word **"always"** — an absolute-language trap:
 
@@ -212,10 +231,10 @@ the word **"always"** — an absolute-language trap:
 > assembly, but benefits diminish past a point, while cost and compute rise and
 > systematic errors remain."*
 
-> **Q3 — Learner:** *"1% could be a large effect depending on sample size — 1% of
+> **Q3 — Sample answer:** *"1% could be a large effect depending on sample size — 1% of
 > 100 is 1, but 1% of 100,000 is 1,000."*
 
-**Assessment — 8.5/10.** Strong statistical intuition (effect size, sample size).
+**Assessment.** Strong statistical intuition (effect size, sample size).
 The concept to add is **relative risk reduction**: 2% → 1% is a 1-point *absolute*
 drop but a **50% relative** reduction —
 $\frac{2\%-1\%}{2\%} = 50\%$ — potentially major clinically:
@@ -224,18 +243,18 @@ $\frac{2\%-1\%}{2\%} = 50\%$ — potentially major clinically:
 > relative to baseline. Significance, CI, sample size, and clinical context are
 > needed before calling it negligible."*
 
-> **Q4 — Learner:** *"Response 2 is better — correct, complete, and covers the
-> nuances of mutation effects."* — **10/10.** Exactly right: the superior answer
+> **Q4 — Sample answer:** *"Response 2 is better — correct, complete, and covers the
+> nuances of mutation effects."* — Exactly right: the superior answer
 stays accurate *while* adding relevant nuance; the other is correct but less
 informative.
 
-**Examiner's note — the single most important takeaway of the course.** The
-learner's biggest growth area was *"not biology, not bioinformatics, not ML — it's
-evaluator writing style."* The reasoning is sound; the craft is to **(1) identify
-the flaw, (2) explain why, (3) stop.** Watch the absolute words (*always, never,
-proves*), separate *absolute* from *relative* effects, and always ask whether a
-claim's confidence matches its evidence. That discipline — precision over
-performance — is what every chapter of this book was quietly training.
+**Takeaway — the single most important point of the course.** The hardest skill
+here is *"not biology, not bioinformatics, not ML — it's evaluator writing
+style."* Once the reasoning is sound, the craft is to **(1) identify the flaw,
+(2) explain why, (3) stop.** Watch the absolute words (*always, never, proves*),
+separate *absolute* from *relative* effects, and always ask whether a claim's
+confidence matches its evidence. That discipline — precision over performance — is
+what every chapter of this book was quietly training.
 
 ---
 

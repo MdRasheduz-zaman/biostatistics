@@ -50,6 +50,17 @@ flowchart TD
     G -. "appear associated ONLY because<br/>we studied hospitalized patients" .- D
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Genetics          → Hospitalization (collider)
+Disease severity  → Hospitalization (collider)
+Genetics ┈ appear associated ONLY because we studied hospitalized patients ┈ Disease severity
+```
+
+</details>
+
 If you study *only hospitalized* patients, Genetics and Severity can look
 associated even when they're independent — because you **conditioned on a
 collider** (a common effect). Many COVID studies suffered this. The rule:
@@ -160,11 +171,15 @@ things an evaluator can do, because these answers *sound* rigorous.
 ## ✅ Check Your Understanding
 
 **Q1.** Why can't a huge sample size fix selection bias?
+
 **Q2.** In a metagenomics ML project, how could feature selection *before*
 cross-validation create data leakage?
-**Q3.** Why is "trying many analyses until $p < 0.05$" statistically invalid?
+
+**Q3.** Why is "trying many analyses until p < 0.05" statistically invalid?
+
 **Q4.** In breeding, why might studying only successful elite lines create
 survivorship bias?
+
 **Q5.** A paper reports 500 significant genes from 20,000 tests but never mentions
 FDR correction. What worries you, and why?
 
@@ -172,32 +187,30 @@ FDR correction. What worries you, and why?
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"We're at the wrong distribution. We get more confident in the
+> **Q1 — Sample answer:** *"We're at the wrong distribution. We get more confident in the
 > wrong answer."* — **✔ Excellent.** Exactly the right intuition. Slogan to keep:
 *variance decreases with more data; bias does not.* Sampling the wrong population
 just shrinks the CI around a biased estimate.
 
-> **Q2 — Learner:** *(skipped)*
-
-**Assessment — reference.** If you **select the top 500 genes using all 100
+**Q2 — Sample answer.** If you **select the top 500 genes using all 100
 samples**, then cross-validate, the **test folds already influenced gene
 selection** — the model "peeked" at the answers. The fix: feature selection must
 happen **inside** each CV fold, on the training portion only. An extremely common
 bioinformatics error ([Chapter 23](23-data-leakage.md)).
 
-> **Q3 — Learner:** *"It's p-hacking — trying to find something that wasn't the
+> **Q3 — Sample answer:** *"It's p-hacking — trying to find something that wasn't the
 > research question to begin with."* — **✔ Correct.** One level deeper: *each extra
 test raises the chance of a false positive.* Twenty tests →
 $1 - 0.95^{20} \approx 64\%$ chance of at least one — so a "significant" hit is no
 longer surprising.
 
-> **Q4 — Learner:** *"Unsuccessful lines hold the information on what worsens
+> **Q4 — Sample answer:** *"Unsuccessful lines hold the information on what worsens
 > survival; we never include them if we only use elite lines."* — **✔ Excellent.**
 Precisely the lost information. If all elite lines carry Allele A, you might call it
 "essential" — but it may sit in failed lines too. Without the failures, you can't
 estimate the true effect.
 
-> **Q5 — Learner:** *"500/20,000 = 0.025. At α = 0.05 we'd expect ~1,000 false
+> **Q5 — Sample answer:** *"500/20,000 = 0.025. At α = 0.05 we'd expect ~1,000 false
 > discoveries. This is multiple testing; FDR correction is mandatory and wasn't
 > done, so the discovery is meaningless."*
 
@@ -207,7 +220,7 @@ associated. The precise worry: **without correction, you cannot distinguish true
 discoveries from chance discoveries.** Seeing 500 hits with *no* mention of FDR/BH/
 Bonferroni/q-values is an immediate red flag.
 
-**Examiner's note.** Your strongest skill isn't mathematics — it's **experimental
+**Takeaway.** Your strongest skill isn't mathematics — it's **experimental
 reasoning**: you instinctively think about confounders, experimental units,
 survivorship, and biological context, which is harder to teach than formulas. The
 one nuance to carry: "expected false positives" assumes all nulls are true; the

@@ -14,6 +14,17 @@ made large-scale genomics workable.
 
 ---
 
+<details>
+<summary>🧬 <b>Biology primer</b> — genes, screens, and 'discoveries' (new to the biology? expand this)</summary>
+
+- **High-throughput screen.** Modern biology rarely tests one thing — an RNA-seq experiment tests *every* gene (often 20,000+) at once for a difference between conditions.
+- **A "discovery"** here means a gene flagged as significantly different (e.g., differentially expressed). With 20,000 tests, a naïve 5% threshold alone would flag ~1,000 genes by pure chance.
+- **q-value / adjusted p-value (`padj`).** What tools like DESeq2 and edgeR actually report — a p-value already corrected for all the tests run. "Significant at q < 0.05" is the genomics standard this chapter explains.
+
+</details>
+
+---
+
 ## 🎯 The Big Picture
 
 Bonferroni ([Chapter 27](27-bonferroni.md)) asks a yes/no question: *"Can I avoid
@@ -100,6 +111,18 @@ flowchart LR
     style D fill:#eafbea,stroke:#33aa55
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Sort p-values (smallest → largest)
+   → Threshold for rank i:  (i/m) × Q
+   → Find largest rank with p ≤ threshold
+   → That rank & all below = significant (q < Q)
+```
+
+</details>
+
 ---
 
 ## 👁️ Visual Intuition — the philosophical shift
@@ -148,8 +171,8 @@ A real metagenomics example: 1,000 taxa, 50 with raw $p < 0.05$ → after BH, pe
 ## 🔎 The Reviewer's Perspective
 
 A reviewer reading an omics paper checks: were results filtered on **adjusted**
-*p*-values (q-values), and at what FDR threshold? "200 genes at $q < 0.05$" is
-interpretable (~10 expected false); "200 genes at raw $p < 0.05$" out of 20,000 is
+*p*-values (q-values), and at what FDR threshold? "200 genes at q < 0.05" is
+interpretable (~10 expected false); "200 genes at raw p < 0.05" out of 20,000 is
 not. Reporting raw *p*-values from a transcriptome-wide screen is a red flag.
 
 ---
@@ -173,10 +196,14 @@ features" claim.
 
 **Q1.** 100 significant genes, FDR = 5%. About how many are expected to be false
 positives?
+
 **Q2.** What is the main difference between Bonferroni and FDR?
+
 **Q3.** Which usually has higher power — Bonferroni or FDR?
+
 **Q4.** In RNA-seq, which column matters more — raw *p*-value or adjusted *p*-value
 (`padj`)? Why?
+
 **Q5.** Complete: *"FDR controls the proportion of false positives among the
 ________."*
 
@@ -187,29 +214,29 @@ than Bonferroni?)*
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"100 × 0.05 = 5 are false positives by FDR."* — **✔ Correct.**
+> **Q1 — Sample answer:** *"100 × 0.05 = 5 are false positives by FDR."* — **✔ Correct.**
 ~95 true discoveries, ~5 false.
 
-> **Q2 — Learner:** *"Bonferroni asks the probability of any false positive. FDR
+> **Q2 — Sample answer:** *"Bonferroni asks the probability of any false positive. FDR
 > finds the proportion of false positives among the discoveries — not the same
 > question. Bonferroni is more accurate but has less power; FDR is more permissive
 > and has more power. Biologists love FDR because it lets them find real biological
 > effects."*
 
-**Assessment — ✔ Excellent, one word to fix.** You nailed the philosophical
-difference. The one refinement: don't call Bonferroni *"more accurate"* — call it
-*"more conservative."* Bonferroni can be *too* conservative and miss real effects,
-so "accurate" is misleading.
+**Assessment — one word to fix.** The philosophical difference is right. The one
+refinement: don't call Bonferroni *"more accurate"* — call it *"more
+conservative."* Bonferroni can be *too* conservative and miss real effects, so
+"accurate" is misleading.
 
-> **Q3 — Learner:** *"FDR."* — **✔ Correct.** Higher power, more discoveries, more
+> **Q3 — Sample answer:** *"FDR."* — **✔ Correct.** Higher power, more discoveries, more
 false positives tolerated.
 
-> **Q4 — Learner:** *"padj, because it's after considering multiple testing and
+> **Q4 — Sample answer:** *"padj, because it's after considering multiple testing and
 > FDR."* — **✔ Correct.** Exactly how experienced bioinformaticians read DESeq2.
 
-> **Q5 — Learner:** *"discoveries."* — **✔ Perfect.**
+> **Q5 — Sample answer:** *"discoveries."* — **✔ Perfect.**
 
-> **BH bonus — Learner:** *"Because BH takes the rank of the raw p-values into
+> **BH bonus — Sample answer:** *"Because BH takes the rank of the raw p-values into
 > account, and the threshold gets less strict as rank increases (rank/#tests × Q).
 > Bonferroni controls any false positive; BH assumes some are inevitable and manages
 > them."*
@@ -218,7 +245,7 @@ false positives tolerated.
 $\frac{i}{m}Q$ threshold is what gives BH its extra power over Bonferroni's single
 cutoff.
 
-**Examiner's note.** This is reviewer-level understanding, not memorization. The
+**Takeaway.** This is reviewer-level understanding, not memorization. The
 single wording upgrade — **"conservative," not "accurate"** — matters because it
 captures *why* omics left Bonferroni behind: not that Bonferroni is wrong, but that
 it's so cautious it buries real biology. FDR trades a controlled sliver of false

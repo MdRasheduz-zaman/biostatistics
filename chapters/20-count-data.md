@@ -13,6 +13,19 @@ applicable chapter for anyone doing differential abundance or expression.
 
 ---
 
+<details>
+<summary>🧬 <b>Biology primer</b> — genes, expression, and read counts (new to the biology? expand this)</summary>
+
+- **Gene / gene expression.** A *gene* is a stretch of DNA coding for a product (often a protein). A cell "expresses" a gene by transcribing it into **RNA**; more RNA copies ≈ the gene is **more active**.
+- **RNA-seq.** A technology that fragments all the RNA in a sample and **sequences** it, producing millions of short strings called **reads**. The number of reads landing on a gene is its **count** — a proxy for how strongly that gene is expressed.
+- **Differential expression.** The central question: *does a gene's expression differ between conditions* (diseased vs. healthy, treated vs. control)? That is a comparison of **counts** — exactly this chapter's subject.
+- **Metagenomics / differential abundance.** Same idea, but reads come from a whole microbial community, and counts measure how abundant each microbe is. "Differential abundance" is the metagenomic cousin of differential expression.
+- **Why counts misbehave.** You don't measure expression on a smooth scale — you *count* reads. Counts are non-negative integers whose variance grows with the mean, which is why ordinary normal-based statistics misfire.
+
+</details>
+
+---
+
 ## 🎯 The Big Picture
 
 **Count data** record *how many times something happened*: viral reads (120),
@@ -97,7 +110,7 @@ The standard effect-size measure for expression. Control = 100, Treatment = 200:
 
 $$\text{fold change} = \frac{200}{100} = 2 \quad (\text{a 2-fold increase})$$
 
-Usually reported as **$\log_2$ fold change** for its elegant symmetry:
+Usually reported as **log₂ fold change** for its elegant symmetry:
 
 $$\log_2(2) = +1 \quad (\text{2× up}), \qquad \log_2(0.5) = -1 \quad (\text{2× down})$$
 
@@ -113,13 +126,14 @@ pairing from [Chapter 11](11-effect-size.md):
 
 ```
  -log10(p)
-   ▲                      ● ●        ← high significance + large |log2FC|
- high│   ●●                ● ●  ●        = the interesting genes (corners)
+     ▲                    ● ●        ← high significance + large |log2FC|
+ high│   ●●               ● ●  ●        = the interesting genes (corners)
      │     ● ●          ● ●
-     │  ● ● ● ● ●  ● ● ● ● ●
+     │  ● ● ● ● ●   ● ● ● ● ●
  low │ ●●●●●●●●●●●●●●●●●●●●●●●●
      └────────────┼────────────►  log2 fold change
-        down-reg   0    up-reg
+                  0
+       down-reg        up-reg
 ```
 
 - **X-axis:** $\log_2$ fold change (effect size, direction).
@@ -192,42 +206,45 @@ claim, and checks for normalization and an appropriate count model.
 ## ✅ Check Your Understanding
 
 **Q1.** Why is a *t*-test often inappropriate for raw RNA-seq counts?
+
 **Q2.** What does overdispersion mean?
+
 **Q3.** Why is the negative binomial often preferred over Poisson in biology?
+
 **Q4.** Why is normalization necessary before comparing counts?
+
 **Q5.** Control = 50 counts, Treatment = 200 counts. What is the fold change?
 
 ---
 
 ## 📝 Sample Answers & Assessment
 
-> **Note:** the learner continued past this quiz without a written attempt;
-> **reference answers** at the target standard follow.
+Try each question yourself first, then compare with these model answers and the notes on what earns full marks.
 
-**Q1 — reference.** Raw counts are **skewed, non-negative, and have
+**Q1 — Sample answer.** Raw counts are **skewed, non-negative, and have
 variance that grows with the mean**, violating the *t*-test's assumptions of
 normality and constant variance. They also aren't normalized for library size.
 Count-appropriate GLMs (Poisson/negative binomial) are the right tools.
 
-**Q2 — reference.** Overdispersion means the **variance exceeds the mean**
+**Q2 — Sample answer.** Overdispersion means the **variance exceeds the mean**
 ($\sigma^2 > \mu$) — more spread than a Poisson model predicts, caused by genuine
 biological variability between individuals, environments, and runs.
 
-**Q3 — reference.** Poisson forces variance = mean, which biological data violate.
+**Q3 — Sample answer.** Poisson forces variance = mean, which biological data violate.
 The **negative binomial adds a dispersion parameter**, letting variance exceed the
 mean and thereby matching reality — preventing the understated variance (and
 inflated significance) that Poisson would produce.
 
-**Q4 — reference.** Because raw counts confound **biological signal with sequencing
+**Q4 — Sample answer.** Because raw counts confound **biological signal with sequencing
 depth.** A sample with 10× more reads shows ~10× higher counts even with identical
 underlying expression. Normalization (size factors) puts samples on a comparable
 scale so differences reflect biology, not effort.
 
-**Q5 — reference.** $\dfrac{200}{50} = 4$ — a **4-fold increase**
+**Q5 — Sample answer.** $\dfrac{200}{50} = 4$ — a **4-fold increase**
 ($\log_2 4 = +2$). (Still descriptive: significance needs a model, normalization,
 and replication.)
 
-**Examiner's note.** The thread tying this chapter to your work: metagenomic
+**Takeaway.** The thread tying this chapter to your work: metagenomic
 abundance, Kraken2 classifications, and differential-abundance analyses are all
 **count** problems, not continuous ones. Reaching for a *t*-test on raw counts is
 the single most common — and most consequential — modeling error in the field.

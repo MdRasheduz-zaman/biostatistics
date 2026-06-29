@@ -88,6 +88,18 @@ flowchart LR
     F -->|"small F"| N["no evidence of difference"]
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Between-group variation (spread of the means) → numerator  ┐
+Within-group variation  (noise inside groups)  → denominator ┘ → F-statistic
+F large → means likely differ
+F small → no evidence of difference
+```
+
+</details>
+
 ---
 
 ## 🔬 Worked Example — significant ANOVA, then what?
@@ -144,7 +156,7 @@ Whenever a reviewer sees ANOVA, they check:
    differences?
 5. Were **multiple comparisons corrected**?
 
-A paper that jumps from "ANOVA $p < 0.05$" straight to "Forest > Urban" fails
+A paper that jumps from "ANOVA p < 0.05" straight to "Forest > Urban" fails
 items 4 and 5.
 
 ---
@@ -167,10 +179,13 @@ pairwise claim that outruns it.
 ## ✅ Check Your Understanding
 
 **Q1.** What problem does ANOVA solve that multiple *t*-tests do not?
+
 **Q2.** ANOVA is significant. Can you immediately conclude Group A differs from
 Group B? Why or why not?
+
 **Q3.** Within-group variation is huge and group means barely differ. Large or
 small F? Why?
+
 **Q4.** Within-group variation is tiny and group means differ a lot. Large or
 small F? Why?
 
@@ -178,26 +193,25 @@ small F? Why?
 
 ## 📝 Sample Answers & Assessment
 
-> **Note:** the learner deferred typing this quiz ("I learned, but I'm lazy to
-> type now"). Here are **reference answers** at the target standard.
+Try each question yourself first, then compare with these model answers and the notes on what earns full marks.
 
-**Q1 — reference.** ANOVA replaces many pairwise *t*-tests with a **single global
+**Q1 — Sample answer.** ANOVA replaces many pairwise *t*-tests with a **single global
 test**, avoiding the inflation of false positives that comes from running all
 pairwise comparisons (six tests for four groups, each at 5% risk).
 
-**Q2 — reference.** **No.** A significant ANOVA says only that *at least one* group
+**Q2 — Sample answer.** **No.** A significant ANOVA says only that *at least one* group
 mean differs from at least one other. Identifying *which* pairs differ requires
 **post-hoc testing** (e.g., Tukey HSD) with correction.
 
-**Q3 — reference.** **Small F.** With $F = \text{signal}/\text{noise}$, large
+**Q3 — Sample answer.** **Small F.** With $F = \text{signal}/\text{noise}$, large
 within-group variation (big denominator) and small mean differences (small
 numerator) make the ratio small — **noise dominates signal.**
 
-**Q4 — reference.** **Large F.** Tiny within-group variation (small denominator)
+**Q4 — Sample answer.** **Large F.** Tiny within-group variation (small denominator)
 and large mean differences (big numerator) make the ratio large — **signal
 dominates noise**, so the difference is easy to detect.
 
-**Examiner's note.** The one idea worth over-learning here: a significant ANOVA is
+**Takeaway.** The one idea worth over-learning here: a significant ANOVA is
 a *doorway*, not a *destination*. It licenses you to go looking for which groups
 differ (with correction) — nothing more. Keep the $F = \text{signal}/\text{noise}$
 picture; it reappears in regression and in classifier design.

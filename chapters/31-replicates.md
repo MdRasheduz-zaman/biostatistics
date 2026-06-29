@@ -12,6 +12,18 @@ that follows is inflated.
 
 ---
 
+<details>
+<summary>🧬 <b>Biology primer</b> — biological vs. technical replicates (new to the biology? expand this)</summary>
+
+- **Biological replicate.** An *independent* biological unit subjected to the same condition — a different mouse, a different patient, a different field plot. These capture real biological variation, and they are what counts as your sample size *n*.
+- **Technical replicate.** The *same* biological sample measured more than once — re-sequenced, re-pipetted, split across two lanes. These capture measurement noise, not biological variation.
+- **Pool.** Several organisms physically combined into one sample before measurement. A pool is a single biological unit, however many individuals went into it.
+- **Why it matters.** Statistics about a *population* need independent biological replicates. Re-measuring one sample ten times tells you about the instrument, not the population.
+
+</details>
+
+---
+
 ## 🎯 The Big Picture
 
 You sequence one mosquito pool and detect 50 viral taxa. How confident should you
@@ -81,6 +93,18 @@ flowchart TD
     style N fill:#fde8e8,stroke:#cc5555
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+1 mosquito pool
+├─ Run 1 ┐
+├─ Run 2 ┼→ Biological n = 1,  Technical n = 3
+└─ Run 3 ┘
+```
+
+</details>
+
 > **The sequencing trap:** "1,000,000 reads" feels like a huge sample. But if those
 > reads come from **one pool**, then for *biological* inference $n = 1$. Read count
 > and biological replication are entirely different concepts — reads buy detection
@@ -148,10 +172,14 @@ samples* — the heart of this chapter.
 ## ✅ Check Your Understanding
 
 **Q1.** What is the main purpose of a technical replicate?
+
 **Q2.** What is the main purpose of a biological replicate?
+
 **Q3.** One mosquito pool sequenced five times — how many biological replicates?
+
 **Q4.** Five independent mosquito pools, each sequenced once — how many biological
 replicates?
+
 **Q5.** Complete: *"Technical replicates estimate measurement variability, whereas
 biological replicates estimate ________ variability."*
 
@@ -159,25 +187,25 @@ biological replicates estimate ________ variability."*
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"To test reproducibility of the measurement done in the
+> **Q1 — Sample answer:** *"To test reproducibility of the measurement done in the
 > experiment."* — **✔ Correct.** "If I repeat the measurement, do I get
 approximately the same answer?"
 
-> **Q2 — Learner:** *"To test biological reproducibility — it shows biological
+> **Q2 — Sample answer:** *"To test biological reproducibility — it shows biological
 > variability for better decisions and interpretation."* — **✔ Correct.** Even
 sharper: *to estimate natural biological variability*, since biology is inherently
 variable.
 
-> **Q3 — Learner:** *"n = 1 here. Only one real biological sample. The 5 are
+> **Q3 — Sample answer:** *"n = 1 here. Only one real biological sample. The 5 are
 > technical replicates."* — **✔ Perfect.** One of the most common sequencing traps,
 avoided cleanly.
 
-> **Q4 — Learner:** *"n = 5."* — **✔ Correct.** The five independent pools are the
+> **Q4 — Sample answer:** *"n = 5."* — **✔ Correct.** The five independent pools are the
 experimental units.
 
-> **Q5 — Learner:** *"Biological."* — **✔ Correct.**
+> **Q5 — Sample answer:** *"Biological."* — **✔ Correct.**
 
-**Examiner's note.** Full marks, and the underlying skill is the valuable part:
+**Takeaway.** Full marks, and the underlying skill is the valuable part:
 **you're reasoning in terms of experimental units**, exactly like a statistician or
 careful reviewer. For your virome work, this means pool-to-pool reproducibility —
 not read count — is your strongest evidence that a virus genuinely inhabits the

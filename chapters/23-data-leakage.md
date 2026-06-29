@@ -69,6 +69,19 @@ flowchart LR
     style E fill:#eafbea,stroke:#33aa55
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+1. Split data (by biological unit)
+2. Fit preprocessing on TRAIN only
+3. Apply that transform to the TEST set
+4. Train model
+5. Evaluate on test
+```
+
+</details>
+
 > **The rule that prevents most leakage:** *split first, then preprocess — fit
 > every transform (scaling, normalization, feature selection, imputation) on the
 > training data only, then apply it to the test set.* Compute even one summary
@@ -136,36 +149,38 @@ the headline metric.
 ## ✅ Check Your Understanding
 
 **Q1.** Why is a random split of reads dangerous in genomics?
+
 **Q2.** What is the correct unit of splitting in metagenomics?
+
 **Q3.** Why must preprocessing (scaling, normalization, feature selection) be done
 *after* splitting?
+
 **Q4.** Name the three main types of leakage.
 
 ---
 
 ## 📝 Sample Answers & Assessment
 
-> **Note:** the learner requested worked answers here ("answer and go on"). These
-> are **reference answers** at the target standard.
+Try each question yourself first, then compare with these model answers and the notes on what earns full marks.
 
-**Q1 — reference.** Because reads from the same biological source (genome/sample)
+**Q1 — Sample answer.** Because reads from the same biological source (genome/sample)
 end up in both train and test. The model memorizes sample-specific signatures and
 effectively "sees" test information during training, **overestimating
 performance.**
 
-**Q2 — reference.** A **biological unit** — sample, patient, sequencing run, or
+**Q2 — Sample answer.** A **biological unit** — sample, patient, sequencing run, or
 genome (task-dependent) — **not individual reads.** This keeps any single source
 entirely on one side of the split.
 
-**Q3 — reference.** Because fitting scaling, normalization, or feature selection on
+**Q3 — Sample answer.** Because fitting scaling, normalization, or feature selection on
 the **full dataset** uses test-set information, contaminating the test set so it's
 no longer "unseen." Fit transforms on **train only**, then apply to test.
 
-**Q4 — reference.** **Sample leakage** (same entity in train and test),
+**Q4 — Sample answer.** **Sample leakage** (same entity in train and test),
 **feature leakage** (a feature encodes the answer, e.g., using future information),
 and **preprocessing leakage** (transforms fit before the split).
 
-**Examiner's note.** Leakage is the great humbler of ML: it makes wrong models look
+**Takeaway.** Leakage is the great humbler of ML: it makes wrong models look
 perfect. The durable habit is mechanical — **split first (by biological unit),
 preprocess second (on train only), and prefer an independent external test set.**
 When a result looks too good, suspect leakage before celebrating.

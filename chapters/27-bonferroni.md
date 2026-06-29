@@ -13,6 +13,17 @@ and why omics largely abandoned it.
 
 ---
 
+<details>
+<summary>🧬 <b>Biology primer</b> — SNPs and genome-wide association (new to the biology? expand this)</summary>
+
+- **SNP.** A single-letter position in the genome that varies between individuals (e.g., some people have an A, others a G). The human genome has millions of common SNPs.
+- **GWAS (genome-wide association study).** Tests *each* of ~1,000,000 SNPs for association with a trait or disease, asking "do carriers of this variant differ?" That's a million hypothesis tests in one study.
+- **Why correction is unavoidable.** At the usual 5% threshold, a million tests would throw ~50,000 false hits by chance alone. Genomics therefore uses extremely strict thresholds — the reason GWAS reports p-values like 5 × 10⁻⁸.
+
+</details>
+
+---
+
 ## 🎯 The Big Picture
 
 If 100 tests each risk a 5% false positive, the chance of **at least one** false
@@ -92,7 +103,7 @@ rather than forbidding *any*.
   you lose true discoveries.
 - **"Use Bonferroni for everything."** For thousands of tests with many true
   effects, it's the wrong tool — use FDR.
-- **"$5\times10^{-8}$ is a law of nature."** It's just $0.05/10^6$ — Bonferroni for
+- **"5 × 10⁻⁸ is a law of nature."** It's just $0.05/10^6$ — Bonferroni for
   a million SNPs.
 
 ---
@@ -104,7 +115,7 @@ rather than forbidding *any*.
 - **Small targeted panels:** testing a handful of pre-specified hypotheses —
   Bonferroni is reasonable and easy to defend.
 - **Metagenomics:** for 1,000 taxa the Bonferroni threshold ($5\times10^{-5}$) makes
-  a "$p = 0.001$" taxon non-significant — surprising to beginners, and usually why
+  a "p = 0.001" taxon non-significant — surprising to beginners, and usually why
   FDR is preferred here instead.
 
 ---
@@ -138,31 +149,35 @@ The evaluator distinguishes *absence of significance under a harsh correction* f
 ## ✅ Check Your Understanding
 
 **Q1.** $\alpha = 0.05$, 100 tests. What Bonferroni threshold should be used?
+
 **Q2.** 1,000 taxa tested. What is the Bonferroni-adjusted $\alpha$?
+
 **Q3.** Why does Bonferroni reduce false positives?
+
 **Q4.** What is the major disadvantage of Bonferroni?
+
 **Q5.** Which is more conservative — raw *p*-values or Bonferroni?
 
 ---
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"0.05/100 = 0.0005."* — **✔ Correct.**
+> **Q1 — Sample answer:** *"0.05/100 = 0.0005."* — **✔ Correct.**
 
-> **Q2 — Learner:** *"Alpha/1000."*
+> **Q2 — Sample answer:** *"Alpha/1000."*
 
 **Assessment — ✔ Formula correct; finish the arithmetic.** $0.05/1000 = 0.00005 =
 5\times10^{-5}$. In a real review or interview, *compute the number* — a formula left
 unevaluated reads as incomplete.
 
-> **Q3 — Learner:** *"Because many false positives can occur just by chance in a
+> **Q3 — Sample answer:** *"Because many false positives can occur just by chance in a
 > multiple-testing setting."*
 
 **Assessment — ✔ Correct intuition.** Sharper mechanism: *Bonferroni makes the
 significance threshold much stricter, so random fluctuations rarely clear the
 cutoff.*
 
-> **Q4 — Learner:** *"It is too strict, false negatives increase, and so does the
+> **Q4 — Sample answer:** *"It is too strict, false negatives increase, and so does the
 > power of the study."*
 
 **Assessment — ✗ one critical error.** **Power does *not* increase — it
@@ -170,9 +185,9 @@ decreases.** The chain is: false positives ↓, false negatives (β) ↑, and si
 $\text{Power} = 1 - \beta$, power **↓**. This is exactly the kind of slip a reviewer
 catches instantly, so it's worth nailing: more β always means less power.
 
-> **Q5 — Learner:** *"B. Bonferroni."* — **✔ Correct.**
+> **Q5 — Sample answer:** *"B. Bonferroni."* — **✔ Correct.**
 
-**Examiner's note.** One reflex to lock in: **stricter threshold ⇒ higher β ⇒ lower
+**Takeaway.** One reflex to lock in: **stricter threshold ⇒ higher β ⇒ lower
 power.** Bonferroni buys safety from false positives by *spending* power. And in
 phrasing, prefer "conservative" over "accurate" — Bonferroni isn't more correct, it's
 more cautious, sometimes to a fault.

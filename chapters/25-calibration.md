@@ -156,37 +156,41 @@ wrong answer is a *calibration* failure, not just an accuracy failure.
 ## ✅ Check Your Understanding
 
 **Q1.** What does it mean for a model to be calibrated?
+
 **Q2.** Can a model have high accuracy but poor calibration? Explain.
+
 **Q3.** A classifier predicts 90% for 100 samples, but only 50 are actually
 positive. Is it calibrated, overconfident, or underconfident?
+
 **Q4.** Which question does calibration answer — (A) is the prediction correct, or
 (B) can I trust the reported probability?
+
 **Q5.** Why might calibration matter in medicine or biology?
 
 ---
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"Events predicted with probability P occur approximately P
+> **Q1 — Sample answer:** *"Events predicted with probability P occur approximately P
 > fraction of the time."*
 
 **Assessment — ✔ Perfect.** That is precisely the definition of calibration.
 
-> **Q2 — Learner:** *"Yes. Two models can have the same accuracy, but one might have
+> **Q2 — Sample answer:** *"Yes. Two models can have the same accuracy, but one might have
 > trustworthy probabilities."*
 
 **Assessment — ✔ Perfect.** Many people spend years in ML before internalizing
 this. *Accuracy = "am I right?"; calibration = "can I trust how confident I am?"* —
 two different axes.
 
-> **Q3 — Learner:** *"Overconfident."*
+> **Q3 — Sample answer:** *"Overconfident."*
 
 **Assessment — ✔ Correct.** Predicted 90%, observed 50% — the model systematically
 exaggerates its certainty.
 
-> **Q4 — Learner:** *"B: can I trust the reported probability?"* — **✔ Correct.**
+> **Q4 — Sample answer:** *"B: can I trust the reported probability?"* — **✔ Correct.**
 
-> **Q5 — Learner:** *"Biology is never perfectly accurate — it's not like
+> **Q5 — Sample answer:** *"Biology is never perfectly accurate — it's not like
 > mathematics or physics. Biological systems are complex, so we never really have
 > 100% accuracy, and whatever the prediction accuracy, we need to question whether
 > we can trust the probability it shows."*
@@ -198,7 +202,7 @@ irreducible uncertainty from measurement error, natural variation, and stochasti
 processes. So a trustworthy *probability* (calibration) is as important as a
 correct *prediction* (accuracy).
 
-**Examiner's note.** You're now cleanly distinguishing **prediction correctness**
+**Takeaway.** You're now cleanly distinguishing **prediction correctness**
 from **uncertainty estimation** — exactly the mindset AI evaluation rewards, where
 a *confidently wrong* answer is the most dangerous failure mode. Pair this with the
 SD-vs-SE distinction (*data* vs. *estimate*) and you have the full uncertainty

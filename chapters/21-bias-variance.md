@@ -115,7 +115,7 @@ Two standard forms:
 | Feature selection | no (keeps all) | **yes** (sparse model) |
 | Intuition | "let no feature dominate" | "ignore useless features entirely" |
 
-The knob **$\lambda$** controls the strength: small $\lambda$ → weak penalty → risk
+The knob **λ** controls the strength: small $\lambda$ → weak penalty → risk
 overfitting; large $\lambda$ → strong penalty → risk underfitting. Tuning $\lambda$
 *is* navigating the bias–variance tradeoff.
 
@@ -160,7 +160,7 @@ overfitting; large $\lambda$ → strong penalty → risk underfitting. Tuning $\
 
 Seeing an ML model, a reviewer asks:
 
-1. Was **regularization** used, and was **$\lambda$** tuned properly?
+1. Was **regularization** used, and was **λ** tuned properly?
 2. Was **cross-validation** done correctly ([Chapter 22](22-cross-validation.md))?
 3. Is there **leakage** ([Chapter 23](23-data-leakage.md))?
 4. Does performance **generalize** (external validation)?
@@ -188,16 +188,20 @@ leakage, not as proof of quality.
 ## ✅ Check Your Understanding
 
 **Q1.** What is overfitting?
+
 **Q2.** What is underfitting?
+
 **Q3.** Which typically has higher variance — a simple or a complex model?
+
 **Q4.** Which typically has higher bias — a simple or a complex model?
+
 **Q5.** Why might 99% training accuracy be suspicious in a biological ML study?
 
 ---
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"Overfitting is when the model memorizes the data instead of
+> **Q1 — Sample answer:** *"Overfitting is when the model memorizes the data instead of
 > generalizing. The model has low bias but huge variance. A small change in the
 > test or future dataset reveals it learned no generalization — it memorized both
 > the signal and the noise."*
@@ -206,7 +210,7 @@ leakage, not as proof of quality.
 exactly the key idea — deeper than "too complicated." The most precise framing:
 the model learns **random fluctuations that won't reproduce** in future data.
 
-> **Q2 — Learner:** *"Underfitting is not generalizing the data enough — huge bias.
+> **Q2 — Sample answer:** *"Underfitting is not generalizing the data enough — huge bias.
 > The model's assumptions are wrong, e.g., curved reality vs. a linear
 > assumption."*
 
@@ -214,11 +218,11 @@ the model learns **random fluctuations that won't reproduce** in future data.
 model family** (not merely "too simple") is the deep version. The curved-vs-linear
 example nails it.
 
-> **Q3 — Learner:** *"Complex model."* — **✔ Correct.**
+> **Q3 — Sample answer:** *"Complex model."* — **✔ Correct.**
 
-> **Q4 — Learner:** *"Simple model."* — **✔ Correct.**
+> **Q4 — Sample answer:** *"Simple model."* — **✔ Correct.**
 
-> **Q5 — Learner:** *"Because there could be overfitting. Next probing questions:
+> **Q5 — Sample answer:** *"Because there could be overfitting. Next probing questions:
 > number of samples, number of features, cross-validation, leakage, external
 > validation. Extraordinary model accuracy requires extraordinary scrutiny."*
 
@@ -226,7 +230,7 @@ example nails it.
 scrutiny" is genuinely the right instinct, and listing the *follow-up probes*
 shows connected thinking.
 
-**Examiner's note.** These read like a strong postdoc's answers, and — more
+**Takeaway.** These read like a strong postdoc's answers, and — more
 importantly — they're *connected*: overfitting → variance → leakage → validation
 flow as one idea. A statistics student asks "which algorithm?"; a scientist asks
 "why should I trust this result?" You're now asking the second question.
@@ -242,7 +246,7 @@ flow as one idea. A statistics student asks "which algorithm?"; a scientist asks
 | **Bias–variance tradeoff** | Total error is U-shaped in complexity; aim for the bottom. |
 | **Regularization** | Loss = error + $\lambda \cdot$ complexity; reduces variance. |
 | **L1 vs. L2** | L1 zeros out features (selection); L2 shrinks all (stability). |
-| **$\lambda$** | The complexity knob — too small overfits, too large underfits. |
+| **λ** | The complexity knob — too small overfits, too large underfits. |
 
 **Traps to remember:** high training accuracy is a red flag, not a trophy ·
 overfitting = noise memorization, not just "complex" · genomics' main danger is

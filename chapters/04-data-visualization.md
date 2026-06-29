@@ -85,6 +85,17 @@ flowchart LR
     C["Categories?"] --> Bar["Bar chart of counts<br/>→ frequencies"]
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+One variable?  → Histogram / boxplot   (shape, center, spread, outliers)
+Two variables? → Scatter plot          (trend, curvature, clusters)
+Categories?    → Bar chart of counts   (frequencies)
+```
+
+</details>
+
 ---
 
 ## 👁️ Visual Intuition — why the shape matters
@@ -192,25 +203,27 @@ Dataset B:  1, 1, 1, 1, 1, 10
 ```
 
 **Q1.** Which dataset is more skewed?
+
 **Q2.** Which dataset would have mean > median?
+
 **Q3.** Which would best reveal the structure: a histogram or the mean?
 
 ---
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner's answer:** *"Dataset B. It has a big outlier value."*
+> **Q1 — Sample answer:** *"Dataset B. It has a big outlier value."*
 
 **Assessment — ✔ Correct.** The lone value 10 stretches a long right tail,
 creating **right (positive) skew**. Dataset A is roughly symmetric around 3.
 
-> **Q2 — Learner's answer:** *"Dataset B. Mean is swamped by the big outlier."*
+> **Q2 — Sample answer:** *"Dataset B. Mean is swamped by the big outlier."*
 
 **Assessment — ✔ Correct.** The outlier drags the mean upward far more than the
 median. Dataset B: median $= 1$ but mean $= 2.5$. This is the reviewer's
 one-line skew detector: **mean ≫ median ⇒ suspect right-skew.**
 
-> **Q3 — Learner's answer:** *"Histogram. It will show observations per
+> **Q3 — Sample answer:** *"Histogram. It will show observations per
 > category."*
 
 **Assessment — ✔ Correct.** A mean compresses the whole dataset to one number; a
@@ -218,9 +231,8 @@ histogram preserves **shape, skewness, outliers, and multiple peaks**. For
 Dataset B the histogram makes the "five 1's and one 10" structure obvious, while
 the mean (2.5) describes no actual observation.
 
-**Examiner's note.** All three correct and crisply reasoned. The transferable
-takeaway you nailed: *never trust a summary statistic before understanding the
-distribution it came from.*
+**Takeaway.** The transferable lesson behind all three: *never trust a summary
+statistic before understanding the distribution it came from.*
 
 ---
 

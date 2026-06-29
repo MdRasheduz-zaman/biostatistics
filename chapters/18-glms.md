@@ -88,6 +88,18 @@ flowchart TD
     style P fill:#fef3e2,stroke:#d99933
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Same question: How does Y change with X?  → What type is Y?
+├─ Continuous     → Normal   + identity link = Linear regression
+├─ Binary (0/1)   → Binomial + logit link    = Logistic regression
+└─ Count (0,1,2…) → Poisson  + log link       = Poisson regression
+```
+
+</details>
+
 The structure is identical; only the **distribution** and **link** change. Learn
 the frame once and every member comes nearly free.
 
@@ -164,11 +176,15 @@ coefficient.
 
 **Q1.** Which response is most appropriate for ordinary linear regression?
 (A) disease status Yes/No; (B) number of mutations; (C) blood pressure.
+
 **Q2.** Why is logistic regression preferred over linear regression for disease
 status?
+
 **Q3.** What is the main purpose of a link function?
+
 **Q4.** A researcher studies the number of mosquitoes trapped. Which GLM family is
 the first to consider?
+
 **Q5.** What is the biggest conceptual lesson of GLMs? (A) Statistics is many
 unrelated methods; (B) Many models are special cases of one framework.
 
@@ -176,37 +192,35 @@ unrelated methods; (B) Many models are special cases of one framework.
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"C."* — **✔ Correct.** Blood pressure is continuous → linear
+> **Q1 — Sample answer:** *"C."* — **✔ Correct.** Blood pressure is continuous → linear
 regression.
 
-> **Q2 — Learner:** *"Because it's a yes/no (binomial) response, not a continuous
+> **Q2 — Sample answer:** *"Because it's a yes/no (binomial) response, not a continuous
 > one."*
 
 **Assessment — ✔ Correct.** Refinement: *"Logistic regression naturally models
 probabilities in [0,1]; linear regression can predict impossible values like −0.2
 or 1.7."*
 
-> **Q3 — Learner:** *"To make the connection between predictor and response
+> **Q3 — Sample answer:** *"To make the connection between predictor and response
 > variable."*
 
 **Assessment — ✔ Good intuition.** Sharper: *"The link function transforms the
 response scale so the linear predictor can operate appropriately"* — predictors →
 linear combination → link → valid response values.
 
-> **Q4 — Learner:** *"It's count data, so Poisson."*
+> **Q4 — Sample answer:** *"It's count data, so Poisson."*
 
 **Assessment — ✔ Correct.** And the expert's immediate next question: *"Is there
 overdispersion?"* In biological counts the answer is usually yes, so **negative
 binomial** often beats Poisson ([Chapter 20](20-count-data.md)).
 
-> **Q5 — Learner:** *(skipped)*
-
-**Assessment — reference: B.** "Many statistical models are special cases of one
+**Q5 — Sample answer.** **B** — "Many statistical models are special cases of one
 broader framework." If you remember one thing from GLMs, remember this.
 
-**Examiner's note.** You clearly *see the family* now — that's the whole goal. Two
-refinements: phrase the link function as a *scale translator*, and after choosing
-Poisson, reflexively ask about **overdispersion**. Both are reviewer-grade habits.
+**Takeaway.** The goal is to *see the family*. Two refinements make the answers
+reviewer-grade: phrase the link function as a *scale translator*, and after
+choosing Poisson, reflexively ask about **overdispersion**.
 
 ---
 

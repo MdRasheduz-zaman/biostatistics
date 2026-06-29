@@ -67,6 +67,17 @@ flowchart TD
     style B fill:#eafbea,stroke:#33aa55
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Multiple testing problem: too many false positives
+├─ Control FWER → "avoid even ONE false positive"
+└─ Control FDR  → "limit the PROPORTION of false discoveries"
+```
+
+</details>
+
 - **Family-Wise Error Rate (FWER):** the probability of making **even one** false
   positive across the whole *family* of tests. Controlling it (e.g., Bonferroni,
   [Chapter 27](27-bonferroni.md)) is strict.
@@ -149,11 +160,15 @@ The evaluator always asks *how many tests produced this 'significant' result.*
 
 **Q1.** 100 independent tests, all nulls true, α = 0.05. How many false positives
 do we expect?
+
 **Q2.** Why does the multiple-testing problem become severe in RNA-seq?
+
 **Q3.** 10,000 genes tested; 500 have raw $p < 0.05$. Can we conclude 500 are truly
 significant? Why or why not?
+
 **Q4.** Which is more vulnerable to multiple testing — one *t*-test, or 1,000,000
 SNP association tests?
+
 **Q5.** Complete: *"If you look hard enough, randomness will eventually look like
 ________."*
 
@@ -161,16 +176,16 @@ ________."*
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"100 × 0.05 = 5 false positives."* — **✔ Correct.**
+> **Q1 — Sample answer:** *"100 × 0.05 = 5 false positives."* — **✔ Correct.**
 
-> **Q2 — Learner:** *"RNA-seq tests tens of thousands of genes, so by random chance
+> **Q2 — Sample answer:** *"RNA-seq tests tens of thousands of genes, so by random chance
 > we get too many false-positive hits. 20,000 genes at α = 0.05 → 1,000 false
 > positives."*
 
 **Assessment — ✔ Excellent.** You connected the arithmetic directly to RNA-seq —
 exactly how an omics scientist should reason.
 
-> **Q3 — Learner:** *"Exactly 500 genes can be false positives at that rate. So we
+> **Q3 — Sample answer:** *"Exactly 500 genes can be false positives at that rate. So we
 > need multiple-testing correction."*
 
 **Assessment — partially correct; one important fix.** Not *exactly* 500. With 500
@@ -182,14 +197,14 @@ precisely *why* we need correction.
 > be false positives. Multiple-testing correction is required before
 > interpretation."
 
-> **Q4 — Learner:** *"1,000,000 SNP tests — far more vulnerable, per our earlier
+> **Q4 — Sample answer:** *"1,000,000 SNP tests — far more vulnerable, per our earlier
 > calculations."* — **✔ Perfect.** This is why GWAS obsesses over correction.
 
-> **Q5 — Learner:** *"Pattern / signal."* — **✔ Correct.** (The original phrasing was
+> **Q5 — Sample answer:** *"Pattern / signal."* — **✔ Correct.** (The original phrasing was
 "...look like **biology**," but pattern/signal captures the same idea.)
 
-**Examiner's note.** The growth edge is subtle but important: correction doesn't
-tell you that a *specific* number of your hits are false — it bounds the *rate*. "We
+**Takeaway.** The subtle but important point: correction doesn't tell you that a
+*specific* number of your hits are false — it bounds the *rate*. "We
 expect about 5% to be false" is a statement about the *proportion*, not a verdict on
 exactly which genes are real. That distinction is the whole point of FDR
 ([Chapter 28](28-fdr.md)).

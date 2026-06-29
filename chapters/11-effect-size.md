@@ -100,7 +100,7 @@ estimate alone is never the whole story — the width is half the message.
 
 ## ⚠️ Common Misconceptions
 
-- **"$p = 0.03$, therefore important."** The reviewer's instant reply: *"How large
+- **"p = 0.03, therefore important."** The reviewer's instant reply: *"How large
   is the effect?"* — a harder and more important question.
 - **"Significant fold change."** A gene with $p = 10^{-6}$ but **fold change
   1.01** changed by 1% — statistically undeniable, biologically trivial. A gene
@@ -139,7 +139,7 @@ step 1:
 3. **How precise is the estimate?** (confidence interval)
 4. **Is it biologically meaningful?** (domain judgment)
 
-The classic exchange: *Student:* "$p = 0.03$, so it's important." *Reviewer:* "How
+The classic exchange: *Student:* "p = 0.03, so it's important." *Reviewer:* "How
 big is the effect, with what confidence interval, and does that magnitude matter
 in this system?"
 
@@ -164,43 +164,45 @@ incomplete, and on big data it is often misleading.
 ## ✅ Check Your Understanding
 
 **Q1.** Can a tiny effect become statistically significant?
+
 **Q2.** Can a large effect fail to reach significance?
+
 **Q3.** Which provides more information: a *p*-value, or a confidence interval?
+
 **Q4.** What does a very wide confidence interval suggest?
+
 **Q5.** In genomics, why should effect sizes be reported alongside *p*-values?
 
 ---
 
 ## 📝 Sample Answers & Assessment
 
-> **Note:** at this point the learner paused the quizzes to request a manuscript
-> export, so no graded attempt exists for this chapter. Below are **reference
-> answers** at the target standard — attempt them yourself first.
+Try each question yourself first, then compare with these model answers and the notes on what earns full marks.
 
-**Q1 — reference.** **Yes.** With a large enough sample, even a trivially small
+**Q1 — Sample answer.** **Yes.** With a large enough sample, even a trivially small
 difference (e.g., 0.2 units) yields a tiny *p*-value. Significance reflects
 *detectability*, which sample size inflates.
 
-**Q2 — reference.** **Yes.** A genuinely large effect can fail to reach
+**Q2 — Sample answer.** **Yes.** A genuinely large effect can fail to reach
 significance in a **small or noisy** sample, because there isn't enough data to
 rule out chance — i.e., the study is **underpowered**
 ([Chapter 9](09-errors-and-power.md)).
 
-**Q3 — reference.** The **confidence interval**. A *p*-value returns a binary
+**Q3 — Sample answer.** The **confidence interval**. A *p*-value returns a binary
 significant/not-significant verdict; a CI delivers **effect size + uncertainty**
 in one object, which is strictly more informative.
 
-**Q4 — reference.** A very wide CI signals an **imprecise, uncertain estimate** —
+**Q4 — Sample answer.** A very wide CI signals an **imprecise, uncertain estimate** —
 typically caused by a small sample size and/or high variability. The data are
 compatible with a broad range of effects, so the magnitude is essentially
 unresolved.
 
-**Q5 — reference.** Because genomics datasets are so large that **nearly
+**Q5 — Sample answer.** Because genomics datasets are so large that **nearly
 everything becomes statistically significant**; significance alone stops
 discriminating between findings. Effect sizes (fold changes) separate the
 biologically meaningful hits from the trivially-detectable noise.
 
-**Examiner's note.** When you return to this, anchor everything to one sentence:
+**Takeaway.** When you return to this, anchor everything to one sentence:
 *significance is about **detectability**, effect size is about **magnitude**, and
 the confidence interval is about **certainty of the magnitude**.* Those three —
 never one alone — are what a finding actually requires.

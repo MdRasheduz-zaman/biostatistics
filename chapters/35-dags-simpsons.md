@@ -18,7 +18,7 @@ lie, and which has fooled many experienced researchers.
 A **confounder** is a hidden variable that affects *both* the cause and the effect,
 manufacturing an association between them. In metagenomics:
 
-- $X$ = bacterial abundance, $Y$ = disease severity, **$Z$ = immune status.**
+- $X$ = bacterial abundance, $Y$ = disease severity, **Z = immune status.**
 
 Immune status shapes *both* the microbiome *and* disease severity — so $X$ and $Y$
 look related even if neither causes the other. To reason about this cleanly, we
@@ -38,6 +38,17 @@ flowchart TD
     X -. "is X → Y real?" .-> Y
     style Z fill:#fde8e8,stroke:#cc5555
 ```
+
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Z: immune status (confounder) → X: bacterial abundance
+Z: immune status (confounder) → Y: disease severity
+X ┈ is X → Y real? ┈ Y
+```
+
+</details>
 
 The DAG makes the situation legible: the $X$–$Y$ correlation may be **entirely**
 due to $Z$. DAGs help you decide:
@@ -91,6 +102,17 @@ flowchart LR
     style A fill:#eafbea,stroke:#33aa55
     style B fill:#fde8e8,stroke:#cc5555
 ```
+
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Within each subgroup:  A > B
+   → (but mix the subgroups unevenly) →
+Aggregate:             B > A
+```
+
+</details>
 
 ---
 
@@ -165,10 +187,14 @@ comparison.
 ## ✅ Check Your Understanding
 
 **Q1.** What is Simpson's Paradox?
+
 **Q2.** How can an overall conclusion differ from subgroup conclusions?
+
 **Q3.** Name two biological variables that could create Simpson's Paradox.
+
 **Q4.** Why should researchers inspect stratified analyses instead of only overall
 averages?
+
 **Q5.** A treatment appears superior overall but inferior within every age group.
 What should your immediate reaction be?
 
@@ -176,24 +202,24 @@ What should your immediate reaction be?
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"Overall trend hides sub-group trend."*
+> **Q1 — Sample answer:** *"Overall trend hides sub-group trend."*
 
 **Assessment — ✔ Correct, but strengthen it.** Simpson's Paradox is more than
 hiding — it's **reversal**. The complete definition: *the direction of an
 association in the combined data differs from (reverses) its direction within
 subgroups.* The key word is **reversal**, not merely concealment.
 
-> **Q2 — Learner:** *"Combining all subgroup effects into one number can flip the
+> **Q2 — Sample answer:** *"Combining all subgroup effects into one number can flip the
 > conclusion completely."* — **✔ Excellent.** That flip is the heart of the paradox.
 
-> **Q3 — Learner:** *"Disease severity, batch."* — **✔ Excellent biological
+> **Q3 — Sample answer:** *"Disease severity, batch."* — **✔ Excellent biological
 > examples.** (Also: age, sex, species, country, sequencing platform, sample prep.)
 
-> **Q4 — Learner:** *"Overall averages hide subtle structure, so biologists should
+> **Q4 — Sample answer:** *"Overall averages hide subtle structure, so biologists should
 > care about subgroup-level analysis."* — **✔ Correct.** This is why experienced
 researchers reflexively say "show me the stratified analysis."
 
-> **Q5 — Learner:** *"The treatment is not that great as it appears."*
+> **Q5 — Sample answer:** *"The treatment is not that great as it appears."*
 
 **Assessment — ⚠ Partially correct.** The sharper reaction: *"Stop — there is likely
 a confounding variable affecting the aggregate. I need to investigate the subgroup
@@ -202,7 +228,7 @@ the treatment is bad; it's that **the current conclusion is not trustworthy.** T
 distinction — suspending judgment vs. concluding "it's worse" — is the reviewer-grade
 response.
 
-**Examiner's note.** Two refinements turn good answers into reviewer answers:
+**Takeaway.** Two refinements turn good answers into reviewer answers:
 (1) Simpson's Paradox is **reversal**, not just hidden structure; (2) when a result
 reverses across subgroups, **withhold judgment and investigate the confounder** —
 don't immediately re-rank the treatments. The data are telling you the *aggregate*

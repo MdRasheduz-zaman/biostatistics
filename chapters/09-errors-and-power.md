@@ -19,10 +19,10 @@ You will either **reject $H_0$** or **fail to reject $H_0$**. Reality is either
 *$H_0$ is true* (no effect) or *$H_0$ is false* (real effect). Cross those and you
 get four boxes — two correct, two mistakes:
 
-| Reality ↓ \ Decision → | **Reject $H_0$** | **Fail to reject $H_0$** |
+| Reality ↓ \ Decision → | **Reject H₀** | **Fail to reject H₀** |
 |---|---|---|
-| **$H_0$ true** (no effect) | ❌ **Type I error** (false positive) | ✅ Correct |
-| **$H_0$ false** (real effect) | ✅ Correct (a "hit") | ❌ **Type II error** (false negative) |
+| **H₀ true** (no effect) | ❌ **Type I error** (false positive) | ✅ Correct |
+| **H₀ false** (real effect) | ✅ Correct (a "hit") | ❌ **Type II error** (false negative) |
 
 The entire chapter lives in this 2×2 table.
 
@@ -89,6 +89,18 @@ flowchart LR
     D --> F["more false positives<br/>α ↑"]
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Stricter cutoff (e.g. p < 0.01) → fewer false positives (α ↓)
+                                → more missed effects   (β ↑, power ↓)
+Looser cutoff   (e.g. p < 0.10) → more detections       (power ↑)
+                                → more false positives   (α ↑)
+```
+
+</details>
+
 ### The fundamental trade-off
 
 **You cannot minimize both errors at once for a fixed study.** Tighten the
@@ -114,7 +126,7 @@ analysis is really sample-size planning ([Chapter 30](30-experimental-design.md)
 
 ## ⚠️ Common Misconceptions
 
-- **"$\alpha = 0.05$ is a fundamental constant."** It's a convention. Genomics
+- **"α = 0.05 is a fundamental constant."** It's a convention. Genomics
   uses $5\times10^{-8}$ for GWAS; particle physics demands "5 sigma." Pick the
   threshold to match the cost of each error.
 - **"Non-significant means no effect."** It may mean the study was
@@ -175,10 +187,14 @@ table of correct vs. incorrect decisions.
 ## ✅ Check Your Understanding
 
 **Q1.** What is a Type I error?
+
 **Q2.** What is a Type II error?
+
 **Q3.** If you make a test stricter ($p < 0.01$ instead of $0.05$), what happens
 to the Type I error rate and the Type II error rate?
+
 **Q4.** What does statistical power measure?
+
 **Q5.** A metagenomics pipeline is tuned to reduce false positives. What happens
 to its sensitivity, its false negatives, and its power?
 
@@ -186,37 +202,34 @@ to its sensitivity, its false negatives, and its power?
 
 ## 📝 Sample Answers & Assessment
 
-> **Note:** the learner chose to defer this quiz ("I can't answer for now,
-> proceed") — a perfectly reasonable call mid-course. In place of a graded
-> attempt, here are **reference answers** at the standard we're aiming for, so the
-> rhythm of self-checking is preserved. Try them yourself first.
+Try each question yourself first, then compare with these model answers and the notes on what earns full marks.
 
-**Q1 — reference.** A Type I error is **rejecting $H_0$ when it is actually true**
+**Q1 — Sample answer.** A Type I error is **rejecting $H_0$ when it is actually true**
 — declaring an effect/difference that does not exist (a false positive). Its
 probability is $\alpha$, conventionally 0.05.
 
-**Q2 — reference.** A Type II error is **failing to reject $H_0$ when it is
+**Q2 — Sample answer.** A Type II error is **failing to reject $H_0$ when it is
 actually false** — missing a real effect (a false negative). Its probability is
 $\beta$.
 
-**Q3 — reference.** A stricter threshold **lowers the Type I error rate (α↓)** but
+**Q3 — Sample answer.** A stricter threshold **lowers the Type I error rate (α↓)** but
 **raises the Type II error rate (β↑)**, because demanding stronger evidence means
 more genuine effects fall short of the bar. Power (1 − β) therefore **decreases**.
 
-**Q4 — reference.** Power is the probability of **correctly detecting a real
+**Q4 — Sample answer.** Power is the probability of **correctly detecting a real
 effect**, $\text{Power} = 1 - \beta = P(\text{reject } H_0 \mid H_0 \text{
 false})$. It depends on effect size, sample size, and noise.
 
-**Q5 — reference.** Reducing false positives means raising the evidence bar, so:
+**Q5 — Sample answer.** Reducing false positives means raising the evidence bar, so:
 **sensitivity decreases**, **false negatives increase (β↑)**, and **power
 decreases**. You are buying fewer false alarms at the cost of missing more real
 signals — the α/β trade-off in action.
 
-**Examiner's note.** Deferring a quiz is fine, but this 2×2 table is worth
-returning to: nearly every later topic (multiple testing, classifier metrics,
-power analysis, experimental design) is a variation on Type I vs. Type II error.
-When you come back, try Q5 first — reasoning through the pipeline trade-off is the
-fastest way to confirm the concept stuck.
+**Takeaway.** This 2×2 table is worth returning to: nearly every later topic
+(multiple testing, classifier metrics, power analysis, experimental design) is a
+variation on Type I vs. Type II error. If you re-test yourself on one item, make
+it Q5 — reasoning through the pipeline trade-off is the fastest way to confirm the
+concept stuck.
 
 ---
 

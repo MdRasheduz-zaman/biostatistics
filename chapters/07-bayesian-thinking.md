@@ -16,6 +16,18 @@ realize a "99% accurate" test can be wrong most of the time.
 
 ---
 
+<details>
+<summary>🧬 <b>Biology primer</b> — genes, expression, and diagnostic tests (new to the biology? expand this)</summary>
+
+- **A diagnostic test** (PCR, antigen test, ELISA, a screening assay) returns *positive* or *negative* for some condition — an infection, a mutation, a disease.
+- **Sensitivity** = of the people who truly *have* the condition, what fraction the test correctly flags positive. **Specificity** = of the people who truly *don't*, what fraction it correctly clears.
+- **Prevalence** = how common the condition actually is in the population being tested. This is the piece people forget — and the whole point of this chapter is that a test's reliability depends on it.
+- A test is never "99% accurate" in a vacuum: the same test is trustworthy when screening a high-risk clinic and nearly useless when screening the whole healthy population, purely because prevalence changed.
+
+</details>
+
+---
+
 ## 🎯 The Big Picture
 
 A positive medical test feels like it should mean "you almost certainly have the
@@ -56,6 +68,21 @@ flowchart TD
     style TP fill:#eafbea,stroke:#33aa55
     style FP fill:#fde8e8,stroke:#cc5555
 ```
+
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+10,000 people
+├─ 1% prevalence → 100 have disease
+│        ├─ sensitivity 99% → 99 test positive   (True Positives)
+│        └─ 1%              →  1 tests negative   (False Negative)
+└─ 99%           → 9,900 healthy
+         ├─ false-positive 5% → 495 test positive (False Positives)
+         └─ specificity 95%   → 9,405 test negative (True Negatives)
+```
+
+</details>
 
 Now look **only at the people who tested positive** — there are $99 + 495 = 594$
 of them, and only 99 truly have the disease:
@@ -166,9 +193,13 @@ A disease affects **2% of people**. A test has **90% sensitivity** and **90%
 specificity**. Assume **10,000 people**.
 
 **Q1.** How many people have the disease?
+
 **Q2.** How many diseased people test positive?
+
 **Q3.** How many healthy people test positive (falsely)?
+
 **Q4.** How many total positive tests occur?
+
 **Q5.** Among positive tests, what proportion truly have the disease?
 
 Build the 10,000-person table — no calculator beyond simple arithmetic needed.
@@ -177,7 +208,7 @@ Build the 10,000-person table — no calculator beyond simple arithmetic needed.
 
 ## 📝 Sample Answers & Assessment
 
-> **Learner's answers:** *"Q1: 10000×0.2 = 200. Q2: 200×0.9 = 180. Q3:
+> **Sample answers:** *"Q1: 10000×0.2 = 200. Q2: 200×0.9 = 180. Q3:
 > 9800×0.9 = 8820 false positives. Q4: 180 + 8820 = 9000. Q5: 180/(180+8820)."*
 
 The Bayesian *workflow* is correct — and one important error propagates through
@@ -198,8 +229,8 @@ So among $10{,}000 - 200 = 9{,}800$ healthy people:
 
 $$\text{False positives} = 9{,}800 \times 0.10 = 980 \quad(\text{not } 8{,}820).$$
 
-The learner used specificity (0.9) where the *false-positive rate* (0.1) belongs
-— the specificity/complement slip flagged above.
+A common slip is to use specificity (0.9) where the *false-positive rate* (0.1)
+belongs — the specificity/complement trap flagged above.
 
 **Q4 — total positives.** $TP + FP = 180 + 980 = 1{,}160$.
 
@@ -211,7 +242,7 @@ $$P(\text{disease}\mid\text{positive}) = \frac{180}{1{,}160} \approx 0.155 = 15.
 > positive test means only a **15.5%** chance of disease — because at 2%
 > prevalence the false positives (980) far outnumber the true positives (180).
 
-**Examiner's note.** The reasoning structure was exactly right — the entire
+**Takeaway.** The reasoning structure was exactly right — the entire
 result hinged on one conceptual point: **specificity is not the false-positive
 rate; its complement is.** This is the same family of error as the conditional
 flip in [Chapter 6](06-conditional-probability.md). Guardrail: before computing

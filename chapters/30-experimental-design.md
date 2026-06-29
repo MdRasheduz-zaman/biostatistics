@@ -26,6 +26,15 @@ flowchart LR
     style D fill:#eef3ff,stroke:#5577cc
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Question → Study design → Data collection → Analysis → Conclusion
+```
+
+</details>
+
 **The design determines everything downstream.** The single most important design
 question is simply: *"What comparison will answer my scientific question?"*
 Everything — treatment groups, controls, replication, randomization, the model —
@@ -164,11 +173,15 @@ the core design literacy of this part.
 
 **Q1.** If you sequence the same RNA sample five times, do you have five biological
 replicates? Why or why not?
+
 **Q2.** A mosquito pool of 50 mosquitoes produces one metagenomic sample. What is
 the experimental unit?
+
 **Q3.** Why can randomization help even with confounders you never measured?
+
 **Q4.** Why is it dangerous if all disease samples are sequenced in one batch and
 all controls in another?
+
 **Q5.** A study has 3 biological replicates and 30 technical replicates. Which
 number matters more for biological inference, and why?
 
@@ -176,16 +189,16 @@ number matters more for biological inference, and why?
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"No. Biological replicates are independent experimental units;
+> **Q1 — Sample answer:** *"No. Biological replicates are independent experimental units;
 > all 5 are from one RNA sample, so they're technical replicates. Biological = 1,
 > technical = 5."* — **✔ Perfect.** Correctly separates biological from measurement
 variation.
 
-> **Q2 — Learner:** *"1 mosquito pool."* — **✔ Correct.** Treatment and sequencing
+> **Q2 — Sample answer:** *"1 mosquito pool."* — **✔ Correct.** Treatment and sequencing
 were applied to the *pool*, so the pool is the independent unit — not the 50
 mosquitoes.
 
-> **Q3 — Learner:** *"Randomization makes the confounders normally distributed among
+> **Q3 — Sample answer:** *"Randomization makes the confounders normally distributed among
 > the groups, so estimation shows signal, not noise."*
 
 **Assessment — ✔ Right intuition, one phrasing fix.** Randomization doesn't make
@@ -194,17 +207,17 @@ confounders.** As $n$ grows, treatment and control groups become comparable on
 **both measured and unmeasured** confounders — which is exactly why randomization
 is so powerful.
 
-> **Q4 — Learner:** *"One batch = diseased, another = control, so batch can act as
+> **Q4 — Sample answer:** *"One batch = diseased, another = control, so batch can act as
 > the predictor instead of biology. Not separable. Both batches should include
 > healthy and disease samples."* — **✔ Excellent.** You named the confounding and
 the fix (balance conditions across batches). Statistically, the design matrix
 becomes (near-)singular; you cannot tell biology from batch.
 
-> **Q5 — Learner:** *"The 3 biological replicates matter most. Technical replicates
+> **Q5 — Sample answer:** *"The 3 biological replicates matter most. Technical replicates
 > (30) show measurement reproducibility, not the effect."* — **✔ Exactly right.**
 Biological replicates estimate population variability — what conclusions depend on.
 
-**Examiner's note.** One phrase to upgrade: randomization makes *treatment
+**Takeaway.** One phrase to upgrade: randomization makes *treatment
 assignment independent of confounders* — that's the precise mechanism, and it's why
 it handles confounders you never even measured. Everything else here is exactly how
 a statistician reasons about design.

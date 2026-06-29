@@ -47,7 +47,7 @@ You sequence mosquitoes from two regions and measure viral richness:
 
 Is the difference real or just noise? The *t*-test computes, conceptually:
 
-$$t \;\sim\; \frac{\text{observed difference in means}}{\text{expected random variation (noise)}}$$
+$$t \sim \frac{\text{observed difference in means}}{\text{expected random variation (noise)}}$$
 
 A reviewer reads every *t*-test as exactly this ratio: **is the signal large
 *relative to* the noise?**
@@ -71,8 +71,8 @@ The classical *t*-test assumes:
    infection status ✗.
 
 > **The independence trap (critical).** Sequence 100,000 reads from mosquito A and
-> 100,000 from mosquito B. A naïve analyst writes "$n = 200{,}000$." A reviewer
-> writes "$n = 2$ mosquitoes." The reads are **pseudoreplicates**, not independent
+> 100,000 from mosquito B. A naïve analyst writes "n = 200,000." A reviewer
+> writes "n = 2 mosquitoes." The reads are **pseudoreplicates**, not independent
 > samples — a far worse problem than mild non-normality, and the subject of
 > [Chapter 32](32-pseudoreplication.md).
 
@@ -113,6 +113,21 @@ flowchart TD
     style Cat fill:#fde8e8,stroke:#cc5555
     style Multi fill:#fef3e2,stroke:#d99933
 ```
+
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Outcome variable? → Continuous or categorical?
+├─ Categorical → Chi-square / Fisher's exact   (Ch. 14)
+└─ Continuous  → How many groups?
+        ├─ More than two → ANOVA / Kruskal–Wallis  (Ch. 13)
+        └─ Two → Compare means or ranks?
+               ├─ Means                  → t-test
+               └─ Ranks (skew/outliers)  → Mann–Whitney U
+```
+
+</details>
 
 ---
 
@@ -176,10 +191,13 @@ else.
 
 **Study 1.** Outcome: read length (bp). Groups: Protocol A vs. Protocol B. Which
 *family* of tests is appropriate?
+
 **Study 2.** Outcome: virus detected? (Yes/No). Groups: Treatment vs. Control.
 Would a *t*-test be appropriate? Why?
+
 **Study 3.** Outcome: viral abundance. Groups: Forest, Urban, Agricultural,
 Wetland (four groups). Is a *t*-test the natural first choice? Why or why not?
+
 **Study 4.** A paper runs a *t*-test on the variable *Species*: Aedes, Culex,
 Anopheles. What is the fundamental statistical mistake?
 
@@ -187,43 +205,43 @@ Anopheles. What is the fundamental statistical mistake?
 
 ## 📝 Sample Answers & Assessment
 
-> **S1 — Learner:** *"t-test or Mann–Whitney, since we're comparing a quantitative
+> **S1 — Sample answer:** *"t-test or Mann–Whitney, since we're comparing a quantitative
 > variable (read length) between two groups (protocols). But we must test the
 > assumptions before choosing."*
 
-**Assessment — 10/10.** Continuous outcome ✔, two groups ✔, assumptions matter ✔.
+**Assessment.** Continuous outcome ✔, two groups ✔, assumptions matter ✔.
 One refinement: don't over-fixate on normality. The reviewer's bigger worry is
 **independence / pseudoreplication** — "100,000 reads from mosquito A" is still
 $n = 1$ mosquito.
 
-> **S2 — Learner:** *"No, the variable is categorical. We need chi-square or
+> **S2 — Sample answer:** *"No, the variable is categorical. We need chi-square or
 > Fisher's exact."*
 
-**Assessment — 10/10.** Exactly — Yes/No has no mean, so a *t*-test has nothing to
+**Assessment.** Exactly — Yes/No has no mean, so a *t*-test has nothing to
 compare.
 
-> **S3 — Learner:** *"No, more than two groups. Move to ANOVA or Kruskal–Wallis
+> **S3 — Sample answer:** *"No, more than two groups. Move to ANOVA or Kruskal–Wallis
 > after checking assumptions."*
 
-**Assessment — 10/10.** Right, and for the right reason: running all six pairwise
+**Assessment.** Right, and for the right reason: running all six pairwise
 *t*-tests (A–B, A–C, …) inflates false positives — exactly what ANOVA exists to
 prevent ([Chapter 13](13-anova.md)).
 
-> **S4 — Learner:** *"There were 3 (>2) groups. But you didn't mention the
+> **S4 — Sample answer:** *"There were 3 (>2) groups. But you didn't mention the
 > variable. Assuming a continuous variable, a t-test is wrong; ANOVA or KW
 > should be the choice."*
 
-**Assessment — 7/10.** Good reasoning, but it missed the intended trap — and, to
-be fair to the learner, the question *was* slightly terse. The key point:
+**Assessment.** Good reasoning, but it misses the intended trap (and, to be
+fair, the question *is* slightly terse). The key point:
 **Species itself is the variable, and species is categorical.** The error isn't
 just "3 groups"; it's *applying a mean-comparison test to a variable with no
 mean at all.* A reviewer's lethal one-liner: *"What exactly are you taking the
 mean **of**?"*
 
-**Examiner's note.** The *data type → question → test* workflow is clearly
-internalized — strong reviewer instincts. The growth edge: when a test is wrong,
-diagnose the **reason** (variable-type/assumption mismatch), not just the
-**symptom** ("wrong test"). That precision is what regression — next up — will
+**Takeaway.** The *data type → question → test* workflow is the reviewer-grade
+habit to internalize. The next refinement: when a test is wrong, diagnose the
+**reason** (variable-type/assumption mismatch), not just the **symptom** ("wrong
+test"). That precision is what regression — next up — will
 demand.
 
 ---

@@ -173,9 +173,13 @@ and machine learning.
 ## ✅ Check Your Understanding
 
 **Q1.** In one sentence, what is Maximum Likelihood Estimation?
+
 **Q2.** 10 tosses, 8 heads. Which is more plausible, $p = 0.1$ or $p = 0.8$? Why?
+
 **Q3.** Why do statisticians often use log-likelihood instead of likelihood?
+
 **Q4.** In logistic regression, where do the coefficients come from?
+
 **Q5.** What is the conceptual connection between logistic regression and neural
 networks?
 
@@ -183,18 +187,18 @@ networks?
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"The value of parameters that make the data most likely."*
+> **Q1 — Sample answer:** *"The value of parameters that make the data most likely."*
 
 **Assessment — ✔ Correct.** Tiny refinement: *"MLE finds the parameter values that
 maximize the likelihood of observing the data we actually observed."*
 
-> **Q2 — Learner:** *"p = 0.8 makes 8/10 heads most likely. Just the definition of
+> **Q2 — Sample answer:** *"p = 0.8 makes 8/10 heads most likely. Just the definition of
 > MLE."*
 
 **Assessment — ✔ Correct.** Exactly the MLE mindset — look at the evidence, ask
 which parameter best explains it.
 
-> **Q3 — Learner:** *"Computers don't like really small numbers (probabilities) and
+> **Q3 — Sample answer:** *"Computers don't like really small numbers (probabilities) and
 > because of overflows the calculations get wrong. Log-likelihood makes the numbers
 > manageable, and both tell the same story."*
 
@@ -202,22 +206,18 @@ which parameter best explains it.
 addition* ($a\cdot b\cdot c \to \log a + \log b + \log c$), which computers handle
 far more easily and which makes optimization dramatically simpler.
 
-> **Q4 — Learner:** *(skipped)*
-
-**Assessment — reference.** The coefficients are chosen by **maximizing
+**Q4 — Sample answer.** The coefficients are chosen by **maximizing
 likelihood** — the algorithm searches for the $\beta$ values that make the observed
 disease outcomes most probable. Not formulas, not magic — optimization.
 
-> **Q5 — Learner:** *(skipped)*
-
-**Assessment — reference.** Both are **MLE plus optimization**. Logistic regression
+**Q5 — Sample answer.** Both are **MLE plus optimization**. Logistic regression
 finds coefficients that maximize likelihood; a neural network finds weights and
 biases that maximize likelihood (equivalently, minimize a loss). Different
 mathematics, identical principle — which is why ML and statistics are far closer
 than they appear.
 
-**Examiner's note.** The instinct — *"which parameter best explains the evidence?"*
-— is exactly right. The two skipped questions carry the payoff: **MLE is the single
+**Takeaway.** The core instinct — *"which parameter best explains the evidence?"*
+— is exactly right. The last two questions carry the payoff: **MLE is the single
 engine** behind logistic regression, Poisson regression, DESeq2, and neural-net
 training alike. That realization is one of the deepest unifying ideas in the field.
 

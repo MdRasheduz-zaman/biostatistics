@@ -35,6 +35,19 @@ flowchart TD
     style A fill:#eafbea,stroke:#33aa55
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Goal: estimate the causal effect of X on Y
+├─ A. Randomized experiment        (gold standard)
+├─ B. Matching / stratification    (compare like with like)
+├─ C. Regression adjustment        (control confounders in the model)
+└─ D. Instrumental variables       (borrow natural randomization)
+```
+
+</details>
+
 ### (A) Randomized experiments — the gold standard
 
 Clinical trials, gene-knockout experiments. Random assignment makes treatment
@@ -143,12 +156,16 @@ control and LD.
 
 **Q1.** In a microbiome study, what is a possible confounder if "diet type
 correlates with gut bacteria composition"?
+
 **Q2.** Why is $P(Y \mid X)$ insufficient for deciding whether a gene is causal for a
 disease?
+
 **Q3.** Give a genomics example where controlling for a variable can *introduce*
 bias instead of removing it.
+
 **Q4.** What makes randomized experiments fundamentally different from observational
 studies?
+
 **Q5.** In a breeding program, why might a marker strongly associated with yield
 still fail to improve yield when selected?
 
@@ -156,40 +173,38 @@ still fail to improve yield when selected?
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"Sample pool could be a confounder."*
+> **Q1 — Sample answer:** *"Sample pool could be a confounder."*
 
-**Assessment — partially correct.** The textbook answers are biological/host
+**Assessment.** The textbook answers are biological/host
 confounders — **age, sex, antibiotic use, host genetics, geography, health status** —
-since these affect *both* diet and microbiome. That said, your answer isn't wrong:
-if "sample pool" means different studies, hospitals, or sequencing runs, it acts as
-a **batch-effect confounder** too ([Chapter 29](29-batch-effects.md)).
+since these affect *both* diet and microbiome. That said, the "sample pool" answer
+isn't wrong: if it means different studies, hospitals, or sequencing runs, it acts
+as a **batch-effect confounder** too ([Chapter 29](29-batch-effects.md)).
 
-> **Q2 — Learner:** *"It's for prediction. Causation is $P(Y \mid do(X))$ — we
+> **Q2 — Sample answer:** *"It's for prediction. Causation is $P(Y \mid do(X))$ — we
 > intervene to change X and see what happens to Y."* — **✔ Excellent.** Exactly the
 observation-vs-intervention distinction. Many biomarker papers stop at $P(Y\mid X)$
 and quietly claim causation.
 
-> **Q3 — Learner:** *(left blank)*
-
-**Assessment — reference (one of the hardest ideas).** **Over-adjustment / collider
+**Q3 — Sample answer (one of the hardest ideas).** **Over-adjustment / collider
 bias.** With `Mutation → Drug Response → Survival`, controlling for *Drug Response*
 while studying `Mutation → Survival` **blocks part of the real causal pathway** — you
 erase the effect you're trying to measure. Adjusting for a mediator (or a collider)
 *adds* bias. The DAG tells you which variables to leave alone
 ([Chapter 35](35-dags-simpsons.md)).
 
-> **Q4 — Learner:** *"Confounders are randomly distributed across control and case
+> **Q4 — Sample answer:** *"Confounders are randomly distributed across control and case
 > groups, so the random confounder effect is nullified."* — **✔ Very good.** More
 precisely: randomization makes **treatment assignment independent of confounders**,
 so on average the groups match on known *and* unknown confounders — the basis of the
 causal gold standard.
 
-> **Q5 — Learner:** *"The marker might be in LD with a functional part and was just
+> **Q5 — Sample answer:** *"The marker might be in LD with a functional part and was just
 > hitchhiking."* — **✔ Excellent genomics answer.** The marker is linked to the true
 causal locus but isn't causal itself; selecting it eventually fails once
 recombination breaks the LD. A classic breeding/genomics problem.
 
-**Examiner's note.** Two strong genomics instincts here — the do-operator and LD
+**Takeaway.** Two strong genomics instincts here — the do-operator and LD
 hitchhiking. The concept worth adding to your toolkit is **over-adjustment /
 collider bias** (Q3): more control variables is *not* always safer. Knowing *what
 not to adjust for* — mediators and colliders — is what separates a careful causal

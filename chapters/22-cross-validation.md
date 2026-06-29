@@ -85,6 +85,18 @@ flowchart TD
     style D fill:#fde8e8,stroke:#cc5555
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Single train/test split
+   → (reduces luck)        K-fold cross-validation
+   → (closest to reality)  External validation (independent dataset)
+Single split ┈ all still fail if the splitting unit is wrong ┈▶ Data leakage (Ch. 23)
+```
+
+</details>
+
 Each step up the ladder is a more honest estimate of real-world performance — but
 **none** of them rescue you from a wrong splitting unit.
 
@@ -150,8 +162,11 @@ were built.
 
 **Q1.** Why does a single train/test split sometimes give a misleading performance
 estimate?
+
 **Q2.** Does cross-validation fix data leakage?
+
 **Q3.** In metagenomics, what is the correct *unit* of splitting?
+
 **Q4.** Which is stronger validation: cross-validation or external-dataset
 validation? Why?
 
@@ -159,28 +174,27 @@ validation? Why?
 
 ## 📝 Sample Answers & Assessment
 
-> **Note:** the learner asked for worked answers here ("answer and go on"), so these
-> are **reference answers** at the target standard.
+Try each question yourself first, then compare with these model answers and the notes on what earns full marks.
 
-**Q1 — reference.** A single split can land you a lucky (easy) or unlucky (hard)
+**Q1 — Sample answer.** A single split can land you a lucky (easy) or unlucky (hard)
 test set by chance, giving an estimate that swings with the draw. K-fold CV
 averages over many splits, so the estimate doesn't hinge on one arbitrary
 partition.
 
-**Q2 — reference.** **No.** If leakage exists — e.g., the same genome/sample appears
+**Q2 — Sample answer.** **No.** If leakage exists — e.g., the same genome/sample appears
 in train and test — CV just repeats that mistake across all folds. It reduces
 *variance from splitting*, not *structural contamination*.
 
-**Q3 — reference.** The **biological unit** — sample, patient, sequencing run, or
+**Q3 — Sample answer.** The **biological unit** — sample, patient, sequencing run, or
 genome (depending on the task) — **never individual reads**. Reads from one source
 share signatures that leak between train and test if split naively.
 
-**Q4 — reference.** **External-dataset validation** is stronger. It uses completely
+**Q4 — Sample answer.** **External-dataset validation** is stronger. It uses completely
 independent data with different batch effects and noise structure, which is the
 closest proxy to real-world deployment. CV only tells you about stability within
 your own dataset.
 
-**Examiner's note.** The one sentence to carry forward: *CV tells you how stable a
+**Takeaway.** The one sentence to carry forward: *CV tells you how stable a
 model is on your data; external validation tells you whether it works on someone
 else's.* And neither survives a wrong splitting unit — which is the whole subject
 of the next chapter.

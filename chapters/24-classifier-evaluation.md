@@ -13,6 +13,18 @@ explains why a "98% AUC" model can be worthless.
 
 ---
 
+<details>
+<summary>🧬 <b>Biology primer</b> — what a pathogen classifier actually does (new to the biology? expand this)</summary>
+
+- **Metagenomic / diagnostic classifier.** Software (or a model) that takes a sequencing **read** — a short DNA/RNA string — and decides *which organism it came from*: human, a known virus, bacteria, or "unknown."
+- **Positive vs. negative.** Here "positive" usually means "this read (or sample) contains pathogen X." A **false positive** = calling a pathogen that isn't there (often contamination); a **false negative** = missing a pathogen that is.
+- **Class imbalance is the norm.** In a real sample, the vast majority of reads are host or harmless; true pathogen reads can be 1 in a million. That rarity is why plain "accuracy" is misleading and why precision/recall matter.
+- **Why the cost is asymmetric.** Missing a real pathogen (clinical danger) and raising a false alarm (wasted follow-up, unnecessary treatment) carry very different costs — which is what choosing a threshold is really about.
+
+</details>
+
+---
+
 ## 🎯 The Big Picture
 
 A classifier doesn't really output "Yes/No." It outputs a **probability**, and
@@ -175,43 +187,46 @@ single number.
 ## ✅ Check Your Understanding
 
 **Q1.** If you increase the threshold, what happens to precision and recall?
+
 **Q2.** Why is ROC-AUC misleading on imbalanced datasets?
+
 **Q3.** In pathogen detection, which is usually more important — precision or
 recall? Why?
+
 **Q4.** What does a PR curve emphasize that ROC does not?
+
 **Q5.** A model has ROC-AUC = 0.98 but precision = 0.10. Is it a good model?
 
 ---
 
 ## 📝 Sample Answers & Assessment
 
-> **Note:** the learner requested worked answers ("give answers and go on"). These
-> are **reference answers** at the target standard.
+Try each question yourself first, then compare with these model answers and the notes on what earns full marks.
 
-**Q1 — reference.** **Precision increases, recall decreases.** A higher bar means
+**Q1 — Sample answer.** **Precision increases, recall decreases.** A higher bar means
 fewer positive calls → fewer false positives (precision↑) but more missed true
 positives (recall↓).
 
-**Q2 — reference.** Because **FPR has the (huge) TN count in its denominator.** With
+**Q2 — Sample answer.** Because **FPR has the (huge) TN count in its denominator.** With
 a massive negative class, FPR stays tiny even with many false positives, so ROC-AUC
 looks good while the model fails on the rare positive class.
 
-**Q3 — reference.** Usually **recall** — missing a real pathogen (FN) can be
+**Q3 — Sample answer.** Usually **recall** — missing a real pathogen (FN) can be
 clinically or biologically critical. But it depends on the **cost of error**: in
 contamination-heavy pipelines, precision may be prioritized to avoid false
 detections. Biology's default leans recall-first for detection.
 
-**Q4 — reference.** PR emphasizes performance on the **positive (rare) class**:
+**Q4 — Sample answer.** PR emphasizes performance on the **positive (rare) class**:
 "when I predict positive, am I right?" and "am I missing true positives?" ROC mixes
 performance over the (often dominant) negatives, masking poor positive-class
 behavior.
 
-**Q5 — reference.** **No.** Precision 0.10 means 90% of positive calls are wrong —
+**Q5 — Sample answer.** **No.** Precision 0.10 means 90% of positive calls are wrong —
 the model floods you with false positives. The 0.98 ROC-AUC is inflated by the easy
 negatives; for rare-event detection this is a **poor** model. PR-AUC and precision
 would have revealed it.
 
-**Examiner's note.** The single most valuable instinct from this chapter:
+**Takeaway.** The single most valuable instinct from this chapter:
 **translate every headline metric back to the confusion matrix and the rare
 class.** A 0.98 AUC that hides 0.10 precision is the canonical trap — and catching
 it is exactly what separates a real evaluator from a metric-quoter.

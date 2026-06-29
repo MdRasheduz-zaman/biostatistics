@@ -14,6 +14,17 @@ central to breeding, GWAS, RNA-seq, metagenomics, and longitudinal studies.
 
 ---
 
+<details>
+<summary>🧬 <b>Biology primer</b> — nested biological structure (new to the biology? expand this)</summary>
+
+- Biological data are almost always **nested**: reads within a sample, cells within a patient, mosquitoes within a pool, plots within a field, repeated measurements within an animal.
+- Observations inside the same group are **more alike** than observations from different groups — they share an environment, a genome, a sequencing run.
+- **Why it matters.** Ordinary regression assumes every observation is independent. Nesting breaks that, and ignoring it fakes a huge sample size (see pseudoreplication). Mixed models are the tool that respects the hierarchy.
+
+</details>
+
+---
+
 ## 🎯 The Big Picture
 
 Ordinary regression makes one fatal assumption for biology:
@@ -67,6 +78,17 @@ flowchart LR
     style R fill:#eafbea,stroke:#33aa55
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Abundance ~ Treatment + (Pool)
+├─ Treatment = FIXED effect   (we want its specific value)
+└─ Pool      = RANDOM effect  (we model the variance, not each pool's identity)
+```
+
+</details>
+
 | | **Fixed effect** | **Random effect** |
 |---|---|---|
 | What it is | a factor whose specific effect you want to estimate | a source of variability you must account for but don't care about individually |
@@ -101,9 +123,9 @@ pseudoreplication automatically.
 
 ### A metagenomics ML connection — why read classification is hierarchical
 
-This course's learner studies read classification (e.g., Kraken2): a read is drawn
-from some region of *some* genome (possibly the host), and we assign it to a
-taxon. Two statistical ideas from this book converge here:
+Consider read classification (e.g., Kraken2): a read is drawn from some region of
+*some* genome (possibly the host), and we assign it to a taxon. Two statistical
+ideas from this book converge here:
 
 - **It's a Bayesian assignment** ([Chapter 7](07-bayesian-thinking.md)): a read's
   *k*-mers give evidence; combined with a **prior** (which taxa are plausibly
@@ -175,15 +197,21 @@ The evaluator checks whether the analysis respects the **levels** in the data.
 
 **Hierarchical structure.**
 **Q1.** What does "nested" mean in a dataset?
+
 **Q2.** Are reads nested inside samples, or samples nested inside reads?
+
 **Q3.** Why might mosquitoes from the same pool be more similar than mosquitoes from
 different pools?
+
 **Q4.** 10 pools × 100 mosquitoes — do you automatically have 1,000 independent
 observations? Why or why not?
 
 **Mixed models.**
+
 **Q5.** Would "farm" more naturally be a fixed or a random effect? Why?
+
 **Q6.** In a GWAS, why can population structure create false SNP associations?
+
 **Q7.** In `GeneExpression ~ Disease + (Batch)`, identify the fixed and random
 effects.
 
@@ -191,29 +219,29 @@ effects.
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"Structure within a dataset — like a nested loop in
+> **Q1 — Sample answer:** *"Structure within a dataset — like a nested loop in
 > programming. E.g., samples within a batch; the same batch causes similarity."* —
 > **✔ Correct.** The nested-loop analogy is apt.
 
-> **Q2 — Learner:** *"Reads are nested inside samples."* — **✔ Correct.**
+> **Q2 — Sample answer:** *"Reads are nested inside samples."* — **✔ Correct.**
 
-> **Q3 — Learner:** *"Hatching/rearing environment, handling, family condition,
+> **Q3 — Sample answer:** *"Hatching/rearing environment, handling, family condition,
 > transfer, infection, etc. make mosquitoes of the same pool more similar."* — **✔
 > Correct.** Shared collection/environment induces within-pool correlation.
 
-> **Q4 — Learner:** *"No. Mosquitoes inside a pool are more similar than between
+> **Q4 — Sample answer:** *"No. Mosquitoes inside a pool are more similar than between
 > pools. Pools have an effect, which isn't biological here."* — **✔ Correct.** Pool
 is a (non-biological-question) grouping factor → random effect; the 1,000 are not
 independent.
 
-> **Q5 — Learner:** *"Farm is more naturally a random effect, because most research
+> **Q5 — Sample answer:** *"Farm is more naturally a random effect, because most research
 > questions are about treatment/temperature/species, etc. Farm can be fixed if we
 > specifically want to estimate the farm's own effect."* — **✔ Excellent.** Exactly
 the statistician's test: *do I care about these specific farms, or are they
 representatives of a larger population of farms?* Representatives → random;
 specific → fixed.
 
-> **Q6 — Learner:** *"Because it falsely increases sample size, which can show small
+> **Q6 — Sample answer:** *"Because it falsely increases sample size, which can show small
 > p-values, more power, more false discovery."*
 
 **Assessment — partially correct; important fix.** That explanation describes
@@ -224,13 +252,13 @@ associated with disease — but **ancestry caused both.** It's a confounder, not
 inflated $n$. (This is why early human GWAS produced false hits before ancestry
 correction became standard.)
 
-> **Q7 — Learner:** *"Disease is the fixed effect; batch is the random effect, since
+> **Q7 — Sample answer:** *"Disease is the fixed effect; batch is the random effect, since
 > we want gene expression by disease status, and batch is a technical confounder
 > from sample prep — not biological."* — **✔ Excellent.** And recognizing batch as
 *technical rather than biological* is precisely the point — many RNA-seq analyses
 spend more effort removing batch than testing biology.
 
-**Examiner's note.** The one distinction to lock in: **pseudoreplication inflates
+**Takeaway.** The one distinction to lock in: **pseudoreplication inflates
 $n$; population structure is *confounding*.** They both break ordinary regression and
 both are handled by mixed models (random effects for clustering, kinship matrices
 for ancestry), but the *mechanism* differs — and a reviewer will expect you to name

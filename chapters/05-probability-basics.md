@@ -178,11 +178,15 @@ strong evaluator catches the missing uncertainty every time.
 ## ✅ Check Your Understanding
 
 **Q1.** A fair six-sided die is rolled. What is $P(5)$?
+
 **Q2.** What is $P(\text{odd number})$?
+
 **Q3.** If disease prevalence is 3%, what is the probability a random individual
 does **not** have the disease?
+
 **Q4.** A coin lands heads five times in a row. What is the probability the next
 toss is heads? Why?
+
 **Q5.** *(Reviewer)* A paper states: *"A mutation was observed in one patient.
 Therefore the mutation causes disease."* What is the main reasoning flaw?
 
@@ -190,20 +194,20 @@ Therefore the mutation causes disease."* What is the main reasoning flaw?
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"1/6."* — **10/10.** ✔ Six equally likely faces.
+> **Q1 — Sample answer:** *"1/6."* — ✔ Six equally likely faces.
 
-> **Q2 — Learner:** *"3/6 ⇒ 1/2."* — **10/10.** ✔ Favorable outcomes {1,3,5}.
+> **Q2 — Sample answer:** *"3/6 ⇒ 1/2."* — ✔ Favorable outcomes {1,3,5}.
 
-> **Q3 — Learner:** *"1 − 0.03 = 0.97."* — **10/10.** ✔ Textbook complement rule.
+> **Q3 — Sample answer:** *"1 − 0.03 = 0.97."* — ✔ Textbook complement rule.
 
-> **Q4 — Learner:** *"Still 1/2. A coin does not have memory."* — **10/10.**
+> **Q4 — Sample answer:** *"Still 1/2. A coin does not have memory."* —
 Exactly the intuition behind independence. Reviewer phrasing: *"Previous tosses
 do not affect future tosses because coin tosses are independent events."*
 
-> **Q5 — Learner:** *"There is not enough evidence to support the claim. There is
+> **Q5 — Sample answer:** *"There is not enough evidence to support the claim. There is
 > no uncertainty, no effect size. Only one observation."*
 
-**Assessment — 9/10.** Good scientific reasoning, but there's a deeper flaw
+**Assessment.** Good scientific reasoning, but there's a deeper flaw
 worth naming. Beyond the tiny sample, the statement leaps from *"mutation
 observed"* to *"mutation causes disease"* — a **correlation-to-causation** jump.
 Even with the mutation seen in *many* patients, causation would require ruling
@@ -214,7 +218,7 @@ and Part IX).
 > observation, without establishing a causal relationship or excluding
 > alternative explanations."
 
-**Examiner's note.** The standout strength here is *answering with reasoning
+**Takeaway.** The standout strength here is *answering with reasoning
 rather than memorized formulas* — exactly what statistics rewards. The one thing
 to add to Q5: name the **correlation ≠ causation** leap explicitly, not just the
 small sample.

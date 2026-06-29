@@ -46,6 +46,18 @@ flowchart TD
     end
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+A correlation between X and Y has three explanations:
+1. X causes Y              :  X → Y
+2. Y causes X (reverse)    :  Y → X
+3. A confounder Z does both:  X ← Z → Y
+```
+
+</details>
+
 A **confounder** is a third variable that drives *both* X and Y, manufacturing a
 correlation between them even when they have no direct link.
 
@@ -63,6 +75,17 @@ flowchart TD
     T --> D["Drownings ↑"]
     I -. "spurious correlation" .- D
 ```
+
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Temperature ↑ → Ice-cream sales ↑
+Temperature ↑ → Drownings ↑
+Ice-cream sales ┈ spurious correlation ┈ Drownings  (no direct link)
+```
+
+</details>
 
 ### A biology version
 
@@ -101,7 +124,7 @@ prove causation.
 
 - **"Strong correlation ⇒ causation."** The headline error. A high $r$ (or a tiny
   *p*) says nothing about *why* the variables move together.
-- **"$r = 0$ ⇒ no relationship."** Only no *linear* one; nonlinear links hide from
+- **"r = 0 ⇒ no relationship."** Only no *linear* one; nonlinear links hide from
   Pearson's $r$.
 - **"A predictive feature is a causal feature."** A model that finds GC content
   predicts pathogen class hasn't shown GC content *causes* pathogenicity — it may
@@ -168,10 +191,14 @@ the missing evidence.
 **Q1.** A study finds people who carry lighters have higher lung-cancer rates.
 Does carrying a lighter likely *cause* lung cancer? If not, what is the likely
 confounder?
+
 **Q2.** A metagenomics study finds samples with higher sequencing depth contain
 more viral species. Does this mean depth increases biodiversity? Why or why not?
+
 **Q3.** What does a correlation of $r = 0$ mean?
+
 **Q4.** What does a correlation of $r = -1$ mean?
+
 **Q5.** *(Reviewer)* A paper concludes: *"Because Gene A expression correlates
 with disease severity, Gene A causes severe disease."* What is the main flaw?
 
@@ -179,45 +206,42 @@ with disease severity, Gene A causes severe disease."* What is the main flaw?
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"Confounder might be smoking."*
+> **Q1 — Sample answer:** *"Confounder might be smoking."*
 
-**Assessment — 10/10.** Exactly. The causal structure is **smoking → lighters** and
+**Assessment.** Exactly. The causal structure is **smoking → lighters** and
 **smoking → lung cancer**; the lighter is merely a marker of the real cause.
 
-> **Q2 — Learner:** *"Not really. Correlation ≠ causation. The library/sample
+> **Q2 — Sample answer:** *"Not really. Correlation ≠ causation. The library/sample
 > preparation step might explain it."*
 
-**Assessment — 9/10.** Good reviewer instinct. The most common mechanism is even
+**Assessment.** Good reviewer instinct. The most common mechanism is even
 simpler: **more reads → higher detection probability → more *observed* species.**
 Depth becomes a confounder the moment someone concludes "these environments are
 biologically more diverse."
 
-> **Q3 — Learner:** *"No correlation."*
+> **Q3 — Sample answer:** *"No correlation."*
 
-**Assessment — 8/10.** Add one crucial word: **no *linear* correlation.** A strong
+**Assessment.** Add one crucial word: **no *linear* correlation.** A strong
 nonlinear relationship (e.g., $y = x^2$) can have $r \approx 0$. So $r = 0$ does
 **not** guarantee "no relationship."
 
-> **Q4 — Learner:** *"Again, correlation ≠ causation; other factors can influence
+> **Q4 — Sample answer:** *"Again, correlation ≠ causation; other factors can influence
 > both."*
 
-**Assessment — 5/10.** Here the learner answered a *different* question. Q4 asked
+**A common slip.** It's easy to answer a *different* question here. Q4 asks
 for the **interpretation of the coefficient**: $r = -1$ means a **perfect negative
 linear relationship** — as X rises, Y falls exactly along a line. (The instinct
 that even $r = -1$ doesn't prove causation is correct and valuable — it just
-wasn't what this question asked.)
+isn't what this question asks.)
 
-> **Q5 — Learner:** *(answered implicitly via earlier reasoning)*
+**Q5 — Sample answer.** The flaw is precisely **inferring causation from
+correlation** — the paper never rules out reverse causation or confounding. This
+is the single error reviewers hunt for most.
 
-**Assessment.** The flaw is precisely **inferring causation from correlation** —
-the paper never rules out reverse causation or confounding. This is the single
-error reviewers hunt for most.
-
-**Examiner's note.** Strong, reviewer-style instincts throughout — the confounder
-reasoning in Q1–Q2 is excellent. Two precision fixes: (1) $r = 0$ rules out only
-*linear* association; (2) **answer the question that was asked** — Q4 wanted the
-*meaning of the coefficient*, not another (correct) causation caveat. Reading the
-exact question is itself an examined skill.
+**Takeaway.** The confounder reasoning in Q1–Q2 is the model standard. Two
+precision points: (1) $r = 0$ rules out only *linear* association; (2) **answer the
+question that was asked** — Q4 wants the *meaning of the coefficient*, not another
+(correct) causation caveat. Reading the exact question is itself an examined skill.
 
 ---
 
@@ -228,8 +252,8 @@ exact question is itself an examined skill.
 | **Correlation** | Two variables change together (positive or negative). |
 | **Causation** | One variable actually drives the other — a much stronger claim. |
 | **Confounder** | A third variable causing both X and Y, faking a correlation. |
-| **$r$** | Strength/direction of a *linear* relationship, $-1 \le r \le 1$. |
-| **$r = 0$** | No *linear* relationship — nonlinear links may still exist. |
+| **r** | Strength/direction of a *linear* relationship, $-1 \le r \le 1$. |
+| **r = 0** | No *linear* relationship — nonlinear links may still exist. |
 | **Reviewer's 3 questions** | Reverse cause? Direct cause? Common cause? |
 
 **Traps to remember:** strong correlation ≠ causation · $r = 0$ ≠ "no

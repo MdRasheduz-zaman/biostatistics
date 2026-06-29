@@ -107,10 +107,10 @@ These are the errors that fill published papers and AI answers alike:
 
 | Wrong statement | Why it's wrong |
 |---|---|
-| "$p < 0.05$ **proves** the hypothesis." | Statistics never *proves*; it weighs evidence. |
-| "$p = 0.04$ → 96% chance the result is true." | Confuses $P(\text{data}\mid H_0)$ with $P(H_0\mid\text{data})$. |
-| "Non-significant ($p = 0.20$) → **no effect exists**." | Absence of evidence ≠ evidence of absence; may just be low power ([Chapter 9](09-errors-and-power.md)). |
-| "$p = 0.000001$ → important finding." | A tiny *p* can come from a trivial effect measured in a huge sample. |
+| "p < 0.05 **proves** the hypothesis." | Statistics never *proves*; it weighs evidence. |
+| "p = 0.04 → 96% chance the result is true." | Confuses $P(\text{data}\mid H_0)$ with $P(H_0\mid\text{data})$. |
+| "Non-significant (p = 0.20) → **no effect exists**." | Absence of evidence ≠ evidence of absence; may just be low power ([Chapter 9](09-errors-and-power.md)). |
+| "p = 0.000001 → important finding." | A tiny *p* can come from a trivial effect measured in a huge sample. |
 
 The last one is the deepest: a *p*-value answers "is there *an* effect?", **not**
 "is the effect *big* or *important*?" That second question needs **effect size**
@@ -167,12 +167,16 @@ null — nothing more.
 
 **Q1.** A *p*-value of 0.80 suggests: (A) strong evidence against $H_0$;
 (B) data are compatible with $H_0$; (C) $H_0$ is definitely true.
+
 **Q2.** A *p*-value of 0.001 suggests: (A) data would be unusual if $H_0$ were
 true; (B) the hypothesis is proven; (C) 99.9% chance the hypothesis is true.
+
 **Q3.** True or false: *"A p-value is the probability that the null hypothesis is
 true."*
+
 **Q4.** A paper reports $p = 0.20$. Can the authors conclude "there is no effect"?
 Why or why not?
+
 **Q5.** *(Reviewer)* Which is more concerning? **Study A:** $p = 0.000001$, effect
 size tiny. **Study B:** $p = 0.04$, effect size very large. Explain.
 
@@ -180,34 +184,34 @@ size tiny. **Study B:** $p = 0.04$, effect size very large. Explain.
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"B."* — **10/10.** ✔ $p=0.80$ means the result is very
+> **Q1 — Sample answer:** *"B."* — ✔ $p=0.80$ means the result is very
 plausible under the null.
 
-> **Q2 — Learner:** *"A."* — **10/10.** ✔ And note (B) and (C) are both the
+> **Q2 — Sample answer:** *"A."* — ✔ And note (B) and (C) are both the
 inverse-probability error.
 
-> **Q3 — Learner:** *"False."* — **10/10.** ✔ A *p*-value is **not**
+> **Q3 — Sample answer:** *"False."* — ✔ A *p*-value is **not**
 $P(H_0\mid\text{data})$.
 
-> **Q4 — Learner:** *"P-value doesn't indicate effect size. It just means how
+> **Q4 — Sample answer:** *"P-value doesn't indicate effect size. It just means how
 > likely it is to see data this extreme assuming the null is true. So the author
 > can't conclude there is no effect."*
 
-**Assessment — 8.5/10.** Correct direction, but tighten the logic. $p = 0.20$
+**Assessment.** Correct direction, but tighten the logic. $p = 0.20$
 means the data are *not unusual* under $H_0$ — but that is **not** positive
 evidence *for* $H_0$. The precise statement:
 
 > "The study **fails to reject** $H_0$, but this is not evidence that $H_0$ is
 > true; it may reflect low power, high variance, or a small sample."
 
-> **Q5 — Learner:** *"Study B is more concerning because the effect size is very
+> **Q5 — Sample answer:** *"Study B is more concerning because the effect size is very
 > large. Biologically, effect size matters, so a comparatively bigger p-value
 > than Study A is fine here."*
 
-**Assessment — 6/10, and worth a careful, critical discussion.** The learner's
-biological instinct (effect size matters) is *right*, but the question is really
-testing a statistical-prioritization point, and the word **"concerning" is
-genuinely ambiguous** — so let's separate the two readings honestly:
+**Assessment — worth a careful, critical discussion.** The biological instinct
+(effect size matters) is *right*, but the question is really testing a
+statistical-prioritization point, and the word **"concerning" is genuinely
+ambiguous** — so let's separate the two readings honestly:
 
 - **Scientific importance:** Study B wins. A large effect with $p = 0.04$ is
   meaningful and likely worth following up (possibly underpowered — a larger
@@ -218,18 +222,18 @@ genuinely ambiguous** — so let's separate the two readings honestly:
   usually a symptom of a very large sample. Readers who equate a tiny *p* with
   importance get fooled.
 
-The intended answer was **Study A**, because the exercise targets the
-*significance ≠ importance* trap. But a fair grader should acknowledge that the
-learner answered a slightly different (and legitimate) question. The real lesson
-is that **you need both numbers**: a *p*-value for "is there an effect?" and an
-effect size for "does it matter?"
+The intended answer is **Study A**, because the exercise targets the
+*significance ≠ importance* trap. But the effect-size reading (Study B) is a
+slightly different — and legitimate — question. The real lesson is that **you need
+both numbers**: a *p*-value for "is there an effect?" and an effect size for "does
+it matter?"
 
-**Examiner's note.** Three dimensions live behind every result: **statistical
+**Takeaway.** Three dimensions live behind every result: **statistical
 significance** (is it likely under $H_0$?), **effect size** (is it big?), and
-**practical importance** (does it matter in the real system?). The learner
-mastered the *p*-value mechanics and correctly championed effect size — the
-growth edge is recognizing that a tiny *p* with a trivial effect is its own kind
-of red flag.
+**practical importance** (does it matter in the real system?). Mastering the
+*p*-value mechanics and championing effect size is the easy half — the harder
+half is recognizing that a tiny *p* with a trivial effect is its own kind of red
+flag.
 
 ---
 
@@ -237,7 +241,7 @@ of red flag.
 
 | Concept | One-line takeaway |
 |---|---|
-| **$H_0$ / $H_A$** | The "no effect" default vs. the "real effect" alternative. |
+| **H₀ / Hₐ** | The "no effect" default vs. the "real effect" alternative. |
 | **p-value** | $P(\text{data this extreme} \mid H_0)$ — compatibility with the null. |
 | **Not** $P(H_0\mid\text{data})$ | The *p*-value is not the probability the hypothesis is true. |
 | **Fail to reject ≠ accept** | Non-significance is not proof of no effect. |

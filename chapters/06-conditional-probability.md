@@ -40,7 +40,7 @@ disease given a positive test result."
 
 In general,
 
-$$P(A \mid B) \;\neq\; P(B \mid A).$$
+$$P(A \mid B) \neq P(B \mid A).$$
 
 The classic illustration. Most professors hold PhDs, so:
 
@@ -181,10 +181,14 @@ evaluator should catch it instantly.
 
 **Q1.** Which is larger, $P(\text{professor} \mid \text{PhD})$ or
 $P(\text{PhD} \mid \text{professor})$? Explain.
+
 **Q2.** "95% of infected individuals test positive." Write it in notation.
+
 **Q3.** "95% of positive tests belong to infected individuals." Write it in
 notation.
+
 **Q4.** Why is it dangerous to assume $P(A \mid B) = P(B \mid A)$?
+
 **Q5.** *(AI evaluation)* AI writes: *"Because the test has 99% sensitivity, a
 positive result means a 99% chance of disease."* What is the likely mistake?
 
@@ -192,38 +196,38 @@ positive result means a 99% chance of disease."* What is the likely mistake?
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"P(PhD|Professor) is higher, since professorship is earned
+> **Q1 — Sample answer:** *"P(PhD|Professor) is higher, since professorship is earned
 > after a PhD, postdoc, and many years. But a PhD doesn't always lead to
 > professorship — someone might go to industry."*
 
-**Assessment — 10/10.** Correct, and usually *much* higher. Of 1,000 PhD-holders
+**Assessment.** Correct, and usually *much* higher. Of 1,000 PhD-holders
 maybe 20 become professors, but nearly all professors hold PhDs, so
 $P(\text{PhD}\mid\text{professor}) \approx 1$ while
 $P(\text{professor}\mid\text{PhD})$ is small.
 
-> **Q2 — Learner:** *"P(Positive | Disease) = 0.95."* — **10/10.** ✔
+> **Q2 — Sample answer:** *"P(Positive | Disease) = 0.95."* — ✔
 
-> **Q3 — Learner:** *"P(Positive | Infected) = 0.95."*
+> **Q3 — Sample answer:** *"P(Positive | Infected) = 0.95."*
 
-**Assessment — 5/10.** This is the flip. The sentence starts from **positive
+**Assessment.** This is the flip. The sentence starts from **positive
 tests** and asks what fraction are infected, so the condition is *positive*:
 
 $$P(\text{Infected} \mid \text{Positive}) = 0.95.$$
 
-The instructive part: the learner clearly *understood* the concept (Q1, Q4, Q5
-are excellent) and **still** flipped the conditional here. That is precisely why
-this topic is dangerous — comprehension does not make you immune. Slow reading of
-the word "of" is the guardrail.
+The instructive part: you can fully *understand* the concept and **still** flip
+the conditional on a question like this. That is precisely why this topic is
+dangerous — comprehension does not make you immune. Slow reading of the word "of"
+is the guardrail.
 
-> **Q4 — Learner:** *"Flipping A and B completely changes the spaces and the
-> meaning."* — **10/10.** "Changes the space" is exactly how statisticians think:
+> **Q4 — Sample answer:** *"Flipping A and B completely changes the spaces and the
+> meaning."* — "Changes the space" is exactly how statisticians think:
 the conditioning event sets the denominator.
 
-> **Q5 — Learner:** *"It flips the condition and the hypothesis.
-> P(positive|disease) ≠ P(disease|positive)."* — **10/10.** Correctly names the
+> **Q5 — Sample answer:** *"It flips the condition and the hypothesis.
+> P(positive|disease) ≠ P(disease|positive)."* — Correctly names the
 inverse-probability fallacy.
 
-**Examiner's note.** A perfect demonstration of the chapter's lesson: you can
+**Takeaway.** A perfect demonstration of the chapter's lesson: you can
 understand conditional probability and still accidentally invert it under mild
 time pressure. The fix is mechanical — identify the group named *after* "of" or
 "given," and make that the condition *before* you write the formula.
@@ -234,7 +238,7 @@ time pressure. The fix is mechanical — identify the group named *after* "of" o
 
 | Concept | One-line takeaway |
 |---|---|
-| **$P(A\mid B)$** | Probability of $A$ given that $B$ is known. |
+| **P(A ∣ B)** | Probability of $A$ given that $B$ is known. |
 | **Order matters** | $P(A\mid B) \neq P(B\mid A)$ in general. |
 | **Conditioning = zooming** | The condition sets the denominator (the subgroup you stand in). |
 | **Inverse-probability fallacy** | Wrongly equating a conditional with its flip. |

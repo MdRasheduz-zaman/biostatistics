@@ -92,6 +92,19 @@ flowchart LR
     style B fill:#eafbea,stroke:#33aa55
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+POPULATION  (all of it, unobservable; parameter μ = ???)
+     │  sampling
+     ▼
+SAMPLE      (what we measured; statistic x̄ = 178 cm)
+     ╰┈┈ inference, with uncertainty ┈┈▶ back to POPULATION
+```
+
+</details>
+
 A sample is a tiny scoop from a vast pool. Picture the population as a dense
 cloud of points and the sample as a handful pulled at random:
 
@@ -281,14 +294,14 @@ with this conclusion?
 
 ## 📝 Sample Answers & Assessment
 
-Below are a **learner's real answers**, followed by an honest assessment. Read
-the learner's wording first and try to grade it yourself before seeing the
-score — spotting the subtle slip in Q1 is the whole point.
+Try each question yourself first, then compare with these **model answers** and
+the assessment notes. Q1 hides a subtle slip worth catching before you read on —
+spotting it is the whole point.
 
-> **Q1 — Learner's answer:** *"All 50,000 reads is the population, and any
+> **Q1 — Sample answer:** *"All 50,000 reads is the population, and any
 > number of reads drawn from these reads will be a sample."*
 
-**Assessment — 7/10.** This is the one answer to flag. The 50,000 reads are
+**Assessment.** This is the one answer to flag. The 50,000 reads are
 themselves **the sample**, not the population. The population is the thing you
 truly care about — *all* the nucleic-acid molecules (or all the organisms) in
 the original biological specimen. The 50,000 reads are merely observations
@@ -304,30 +317,30 @@ now.
 
 ---
 
-> **Q2 — Learner's answer:** *"Parameter is the prevalence in the whole German
+> **Q2 — Sample answer:** *"Parameter is the prevalence in the whole German
 > population, which is not measured here. Statistic is the prevalence in the
 > sample of 5,000 people."*
 
-**Assessment — 10/10.** Exactly right. In reviewer-grade wording: the
+**Assessment.** Exactly right. In reviewer-grade wording: the
 **parameter** is the true prevalence among all Germans; the **statistic** is
 the prevalence *estimated* from the 5,000 sampled individuals.
 
 ---
 
-> **Q3 — Learner's answer:** *"Not necessarily. A sample can give us a different
+> **Q3 — Sample answer:** *"Not necessarily. A sample can give us a different
 > result. Sampling from a population provides variable observations and that is
 > natural."*
 
-**Assessment — 10/10.** This is precisely **sampling variability**. The instinct
+**Assessment.** This is precisely **sampling variability**. The instinct
 many people have — *"different answers mean one study is flawed"* — is wrong.
 Two honest samples routinely disagree.
 
 ---
 
-> **Q4 — Learner's answer:** *"The problem is the number of reads. 20 reads is
+> **Q4 — Sample answer:** *"The problem is the number of reads. 20 reads is
 > too small to make a claim."*
 
-**Assessment — 9/10.** Correct, and worth sharpening by one notch. Rather than
+**Assessment.** Correct, and worth sharpening by one notch. Rather than
 attacking only the *sample size*, attack the *reasoning*:
 
 > "The conclusion ignores sampling uncertainty. Failure to detect a pathogen in
@@ -336,7 +349,7 @@ attacking only the *sample size*, attack the *reasoning*:
 Same idea, but it targets the logical error (absence of evidence ≠ evidence of
 absence), which is the more powerful critique.
 
-**Examiner's note.** A very strong start. The single conceptual gap to close is
+**Takeaway.** A very strong start. The single conceptual gap to close is
 the difference between *what you observed* (the sample/reads) and *what actually
 exists* (the population/community). That distinction will reappear in nearly
 every chapter — keep it sharp.

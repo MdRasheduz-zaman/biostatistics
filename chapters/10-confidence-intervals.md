@@ -63,16 +63,16 @@ true value is a fixed vertical line. About 95% of the intervals cross it; a few
 miss entirely:
 
 ```
-true value
-    │
- Exp 1   ──[════│════]──        ✓ contains truth
- Exp 2     ──[══│═════]──       ✓
- Exp 3   [════]│                ✗ misses!
- Exp 4      ──[═│════]──        ✓
- Exp 5        ─│─[═════]──      ✗ misses!
- Exp 6     ──[══│════]──        ✓
-    │
-   95% of intervals catch the truth — THAT is "95% confidence"
+               true value
+                    │
+ Exp 1     ──[══════│══════]────────   ✓ contains truth
+ Exp 2     ────[════│════]──────────   ✓ contains truth
+ Exp 3     [═════]──│───────────────   ✗ misses (all left)
+ Exp 4     ───[═════│═══]───────────   ✓ contains truth
+ Exp 5     ─────────│──[═══════]────   ✗ misses (all right)
+ Exp 6     ───[═════│═════]─────────   ✓ contains truth
+                    │
+   95% of intervals cross the truth line — THAT is "95% confidence"
 ```
 
 The interval that *missed* isn't "wrong arithmetic" — it's the expected 1-in-20.
@@ -129,7 +129,7 @@ $$\text{CI excludes 0} \iff p < 0.05, \qquad \text{CI includes 0} \iff p \ge 0.0
 ## 🧬 Scientific Applications
 
 - **Metagenomics:** an abundance difference of 5% with CI [−3%, 13%] tells you far
-  more than "$p > 0.05$" alone — the effect *might* be substantial, you just can't
+  more than "p > 0.05" alone — the effect *might* be substantial, you just can't
   yet tell. The width screams "collect more data."
 - **Machine-learning benchmarking:** Model A = 91%, Model B = 92%, difference 1%
   with CI [−2%, +4%]. The CI reveals Model B **might not actually be better** — a
@@ -171,38 +171,41 @@ The evaluator's reflex: a difference without an interval is an unfinished claim.
 ## ✅ Check Your Understanding
 
 **Q1.** What does a confidence interval represent?
+
 **Q2.** If a 95% CI includes 0, what does that suggest about the effect?
+
 **Q3.** Which is more informative: a *p*-value alone, or a *p*-value plus a
 confidence interval?
+
 **Q4.** A study reports: effect = 2%, CI = [−10%, +14%]. What does this tell you?
 
 ---
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"CI represents the percentage of time the repeated procedure
+> **Q1 — Sample answer:** *"CI represents the percentage of time the repeated procedure
 > will produce the true value in that range."*
 
-**Assessment — 8.5/10.** The right idea — and one subtlety to fix. The 95% applies
+**Assessment.** The right idea — and one subtlety to fix. The 95% applies
 to the **procedure across repeated experiments**, not to "this range" specifically.
 
 > **Sharper:** "If we repeated the whole experiment many times and computed a CI
 > each time, about 95% of those intervals would contain the true parameter."
 
-> **Q2 — Learner:** *"It might not be a real effect."*
+> **Q2 — Sample answer:** *"It might not be a real effect."*
 
-**Assessment — 10/10.** Correct. Reviewer wording: "The data are compatible with
+**Assessment.** Correct. Reviewer wording: "The data are compatible with
 both a positive effect and no effect" — i.e., inconclusive.
 
-> **Q3 — Learner:** *"p-value + confidence interval together."*
+> **Q3 — Sample answer:** *"p-value + confidence interval together."*
 
-**Assessment — 10/10.** Exactly. A reviewer wants effect size, CI, and *p*-value —
+**Assessment.** Exactly. A reviewer wants effect size, CI, and *p*-value —
 not the *p*-value alone.
 
-> **Q4 — Learner:** *"The result doesn't make sense. Effect is 2%, but the CI
+> **Q4 — Sample answer:** *"The result doesn't make sense. Effect is 2%, but the CI
 > shows 24%. Also the CI includes [0], meaning the effect might not be real."*
 
-**Assessment — 6/10.** The "includes 0 → maybe not real" half is correct. The
+**Assessment.** The "includes 0 → maybe not real" half is correct. The
 other half misreads the interval. The CI is **not** saying the effect is 24% — it
 says the *point estimate* is **2%**, and plausible values run from **−10% to
 +14%** (a span of 24 percentage points, hence the very wide, imprecise estimate).
@@ -210,7 +213,7 @@ says the *point estimate* is **2%**, and plausible values run from **−10% to
 > **Correct reading:** "The estimate is 2% but highly uncertain; the interval is
 > wide and includes 0, so the study provides no strong evidence of a real effect."
 
-**Examiner's note.** Two refinements carry the chapter: (1) "95%" describes the
+**Takeaway.** Two refinements carry the chapter: (1) "95%" describes the
 **procedure**, not the single interval you computed; (2) the interval's
 **endpoints are plausible bounds**, not the effect size — the point estimate sits
 *inside*. Master those and you'll read a forest plot like a reviewer.

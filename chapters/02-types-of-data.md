@@ -55,6 +55,21 @@ flowchart TD
     style RAT fill:#eafbea,stroke:#33aa55
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Are the values just labels / categories?
+├─ Yes → Do the categories have a natural order?
+│        ├─ No order → NOMINAL  (blood type, species, sex)
+│        └─ Ordered → ORDINAL  (disease severity, pain score)
+└─ No, they're numbers → Is there a true, meaningful zero?
+         ├─ No (zero arbitrary) → INTERVAL  (°C, °F, calendar year)
+         └─ Yes (zero = none)   → RATIO     (weight, age, read count)
+```
+
+</details>
+
 | Type | Ordered? | Equal spacing? | True zero? | What it unlocks |
 |---|:---:|:---:|:---:|---|
 | **Nominal** | ✗ | ✗ | ✗ | Counting, frequencies, mode |
@@ -224,15 +239,15 @@ numerical data?
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner's answer:** *"a. nominal, b. ratio, c. ordinal, d. interval."*
+> **Q1 — Sample answer:** *"a. nominal, b. ratio, c. ordinal, d. interval."*
 
-**Assessment — 10/10.** Perfect across the board.
+**Assessment.** Perfect across the board.
 
 ---
 
-> **Q2 — Learner's answer:** *"Ordinal variables cannot be compared this way."*
+> **Q2 — Sample answer:** *"Ordinal variables cannot be compared this way."*
 
-**Assessment — 9/10.** Correct, and worth sharpening. The deep issue isn't
+**Assessment.** Correct, and worth sharpening. The deep issue isn't
 *comparison* (we *can* say score 4 > score 2); it's the word **"twice."** A
 ratio statement requires ratio-scale data. For ordinal scores we know `4 > 2`
 but **not** `4 = 2 × 2`, because the spacing isn't guaranteed equal.
@@ -243,9 +258,9 @@ but **not** `4 = 2 × 2`, because the spacing isn't guaranteed equal.
 
 ---
 
-> **Q3 — Learner's answer:** *"a, c, d have a true zero."*
+> **Q3 — Sample answer:** *"a, c, d have a true zero."*
 
-**Assessment — 7/10.** Two slips. **Temperature in Celsius does *not* have a
+**Assessment.** Two slips. **Temperature in Celsius does *not* have a
 true zero** (0 °C is arbitrary), so (c) is wrong. And **weight (b) *does* have a
 true zero** and was left out. The correct set is **Age, Weight, Read count**.
 This true-zero / arbitrary-zero distinction is subtle and shows up constantly —
@@ -253,17 +268,17 @@ worth memorizing.
 
 ---
 
-> **Q4 — Learner's answer:** *"Ordinal variables are labels and the spacing
+> **Q4 — Sample answer:** *"Ordinal variables are labels and the spacing
 > among them is unknown. So doing continuous numerical calculation on the labels
 > (even after converting to numbers) is not correct."*
 
-**Assessment — 10/10.** Exactly the key idea.
+**Assessment.** Exactly the key idea.
 
 > **Reviewer phrasing:** "Ordinal categories provide ranking information but do
 > not guarantee equal spacing between levels. Treating them as continuous
 > measurements can produce misleading numerical interpretations."
 
-**Examiner's note.** The one gap to close is **true zero vs. arbitrary zero** —
+**Takeaway.** The one gap to close is **true zero vs. arbitrary zero** —
 the boundary between interval and ratio. Memory hook: *ask "does zero mean
 none?"* If yes → ratio (doubling is allowed). If no → interval (only differences
 are allowed).

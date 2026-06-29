@@ -73,6 +73,16 @@ flowchart LR
     style C fill:#eafbea,stroke:#33aa55
 ```
 
+<details>
+<summary>📱 <b>Text version</b> (tap if the diagram above doesn't render)</summary>
+
+```text
+Prediction  P(Y | X)      → asks: What will happen?
+Causation   P(Y | do(X))  → asks: Why does it happen? What if we intervene?
+```
+
+</details>
+
 ### Randomization breaks confounding
 
 Randomized experiments are the causal gold standard because random assignment
@@ -88,7 +98,7 @@ epidemiology) — valuable, but causal claims are harder because confounders lur
 
 - **"High accuracy means we understand the mechanism."** The rooster predicts
   sunrise perfectly. Accuracy ≠ explanation.
-- **"$P(Y \mid X)$ tells me if $X$ causes $Y$."** It tells you *prediction*; causation
+- **"P(Y | X) tells me if X causes Y."** It tells you *prediction*; causation
   needs $P(Y \mid \text{do}(X))$ — an intervention.
 - **"A good biomarker is a cause."** Many published biomarkers are predictive
   correlates, not causal drivers.
@@ -140,10 +150,14 @@ evaluator reflexes.
 ## ✅ Check Your Understanding
 
 **Q1.** Why does correlation not imply causation?
+
 **Q2.** What is a confounder?
+
 **Q3.** Can a model achieve excellent prediction accuracy while learning the wrong
 biological mechanism? Why?
+
 **Q4.** Why are randomized experiments useful for causal inference?
+
 **Q5.** A bacterial species strongly predicts disease. What additional evidence
 would you want before claiming the bacterium *causes* the disease?
 
@@ -151,26 +165,26 @@ would you want before claiming the bacterium *causes* the disease?
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"A completely different variable can explain both variables.
+> **Q1 — Sample answer:** *"A completely different variable can explain both variables.
 > Correlation is prediction; it doesn't show causation."* — **✔ Correct.** The
 "completely different variable" is the confounder.
 
-> **Q2 — Learner:** *"A separate variable from the predictor and response that
+> **Q2 — Sample answer:** *"A separate variable from the predictor and response that
 > explains both — e.g., ice-cream sales and drowning both go up, but temperature
 > explains both."* — **✔ Excellent.** Textbook confounder.
 
-> **Q3 — Learner:** *"Yes. The model optimizes prediction accuracy, not mechanism.
+> **Q3 — Sample answer:** *"Yes. The model optimizes prediction accuracy, not mechanism.
 > If training came from Lab A and test from Lab B, it might learn the lab instead of
 > biology — yet predict fantastically."* — **✔ Excellent.** Exactly the
 batch-as-predictor failure: 99% accuracy, 0% insight.
 
-> **Q4 — Learner:** *"It randomly assigns confounders to both control and test
+> **Q4 — Sample answer:** *"It randomly assigns confounders to both control and test
 > groups, so the result is causal. For ice-cream/drowning, temperature would be
 > randomized across both groups, and the ice-cream–drowning link would vanish."* —
 > **✔ Excellent.** Precisely — randomization makes treatment independent of
 confounders (measured and unmeasured), which is *why* the spurious link disappears.
 
-> **Q5 — reference (target standard).** Before claiming causation, you'd want:
+> **Q5 — Sample answer (target standard).** Before claiming causation, you'd want:
 > **(1)** intervention evidence — does manipulating the bacterium (gnotobiotic
 > colonization, antibiotic depletion) change disease? **(2)** confounder control —
 > rule out immune status, diet, host genetics, batch. **(3)** temporality — does the
@@ -179,7 +193,7 @@ confounders (measured and unmeasured), which is *why* the spurious link disappea
 > Mendelian-randomization design ([Chapter 36](36-causal-tools.md)). Prediction is
 > the starting point, not the proof.
 
-**Examiner's note.** The instinct is exactly right: a model can be *fantastic* at
+**Takeaway.** The instinct is exactly right: a model can be *fantastic* at
 prediction while learning a technical artifact. The one habit to formalize is the
 *evidence ladder* for a causal claim (intervention → confounder control →
 temporality → mechanism) — that's what turns "X predicts Y" into "X causes Y," and

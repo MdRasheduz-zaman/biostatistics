@@ -167,39 +167,42 @@ supports causal claims.
 ## ✅ Check Your Understanding
 
 **Q1.** Why can't we use linear regression for classification?
+
 **Q2.** What does logistic regression output?
+
 **Q3.** What is the role of the sigmoid function?
+
 **Q4.** If a coefficient increases, what happens to the probability?
+
 **Q5.** Is logistic regression a causal model?
 
 ---
 
 ## 📝 Sample Answers & Assessment
 
-> **Note:** the learner opted to continue without typing this optional mini-quiz.
-> Reference answers at the target standard follow — try them first.
+Try each question yourself first, then compare with these model answers and the notes on what earns full marks.
 
-**Q1 — reference.** Linear regression outputs unbounded real numbers, so it
+**Q1 — Sample answer.** Linear regression outputs unbounded real numbers, so it
 predicts "probabilities" below 0 and above 1, which are meaningless. Classification
 needs an outcome constrained to $[0, 1]$.
 
-**Q2 — reference.** A **probability** — specifically $P(y = 1 \mid x)$, the
+**Q2 — Sample answer.** A **probability** — specifically $P(y = 1 \mid x)$, the
 estimated chance the observation belongs to the positive class.
 
-**Q3 — reference.** The sigmoid **squashes the linear term $z = ax + b$ from
+**Q3 — Sample answer.** The sigmoid **squashes the linear term $z = ax + b$ from
 $(-\infty, \infty)$ into $(0, 1)$**, turning an unbounded score into a valid
 probability via a smooth S-curve.
 
-**Q4 — reference.** A larger **positive** coefficient means increasing that feature
+**Q4 — Sample answer.** A larger **positive** coefficient means increasing that feature
 **raises** the predicted probability of the event (a negative coefficient lowers
 it). Equivalently, it increases the log-odds linearly.
 
-**Q5 — reference.** **No** — not inherently. Logistic regression captures
+**Q5 — Sample answer.** **No** — not inherently. Logistic regression captures
 *association* between features and outcome. Causal interpretation requires a study
 design (randomization, confounder control, causal identification), not the model
 alone ([Chapter 34](34-causation-vs-prediction.md)).
 
-**Examiner's note.** Two ideas to carry forward: the **threshold is a choice, not a
+**Takeaway.** Two ideas to carry forward: the **threshold is a choice, not a
 constant** (it reappears the moment we discuss ROC and precision–recall), and the
 model is **associative, not causal**. Both are favorite reviewer probes.
 

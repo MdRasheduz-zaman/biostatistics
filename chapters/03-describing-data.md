@@ -206,9 +206,9 @@ the most reliable reflexes a reviewer has.
 
 ## 🤖 The AI-Evaluation Perspective
 
-A subtle thing the original tutoring caught: the learner's reasoning was
-*correct* but phrased as loose intuition. AI-evaluation (and peer review) reward
-**justification style**, not just the right label. Watch the upgrade:
+A subtle but important point: reasoning can be *correct* yet phrased as loose
+intuition. AI-evaluation (and peer review) reward **justification style**, not
+just the right label. Watch the upgrade:
 
 | Loose intuition | Reviewer-grade rule |
 |---|---|
@@ -227,9 +227,13 @@ Dataset: `2  4  4  6  14`. Do these without a calculator — the reasoning matte
 more than perfect arithmetic.
 
 **Q1.** Calculate the mean.
+
 **Q2.** Calculate the median.
+
 **Q3.** Calculate the mode.
+
 **Q4.** Would the mean or the median better represent the center? Why?
+
 **Q5.** Compare Dataset A `5 5 5 5 5` and Dataset B `1 3 5 7 9`. Which has larger
 variance, and why?
 
@@ -237,30 +241,30 @@ variance, and why?
 
 ## 📝 Sample Answers & Assessment
 
-> **Learner's answers:** *"6; 4; 4; median will do better since we have outliers;
+> **Sample answers:** *"6; 4; 4; median will do better since we have outliers;
 > Dataset B has larger variance since the values are spread out from the mean.
 > Dataset A has no variability from the centre."*
 
-**Q1 — Mean — 10/10.** $\frac{2+4+4+6+14}{5} = \frac{30}{5} = 6$. ✔
+**Q1 — Mean.** $\frac{2+4+4+6+14}{5} = \frac{30}{5} = 6$. ✔
 
-**Q2 — Median — 10/10.** Sorted: $2,4,\mathbf{4},6,14$ → middle value $4$. ✔
+**Q2 — Median.** Sorted: $2,4,\mathbf{4},6,14$ → middle value $4$. ✔
 
-**Q3 — Mode — 10/10.** Most frequent value $= 4$. ✔
+**Q3 — Mode.** Most frequent value $= 4$. ✔
 
-**Q4 — Mean vs. median — 9/10.** Correct intuition, incomplete justification.
-The missing word is **robustness**:
+**Q4 — Mean vs. median.** The intuition is right; the justification is what
+earns full marks. The missing word is **robustness**:
 
 > "The median is more robust because the dataset contains a high-value outlier
 > (14) that skews the mean upward, making the mean less representative of the
 > central tendency."
 
-**Q5 — Variance — 9.5/10.** Correct reasoning, sharpened:
+**Q5 — Variance.** Correct reasoning, sharpened:
 
 > "Dataset B has higher variance because its observations lie farther from the
 > mean (deviations of ±4, ±2, 0), whereas Dataset A has **zero dispersion** —
 > every value equals the mean, so its variance is exactly 0."
 
-**Examiner's note.** The arithmetic and intuition are excellent; the growth edge
+**Takeaway.** With the arithmetic and intuition in hand, the thing to sharpen
 is **language**. Convert "outliers exist → median" into the decision rule
 "prefer the median under skew or influential extremes," and "spread out → bigger
 variance" into "variance = average squared deviation from the mean." Precise

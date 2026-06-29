@@ -73,9 +73,9 @@ Papers typically report four things:
 | **Coefficient** $a$ | How big is the effect (slope)? |
 | **p-value** | Is the slope distinguishable from 0? ([Ch. 8](08-hypothesis-testing.md)) |
 | **Confidence interval** | How uncertain is the slope? ([Ch. 10](10-confidence-intervals.md)) |
-| **$R^2$** | What fraction of the variance in $y$ does the model explain? |
+| **R²** | What fraction of the variance in $y$ does the model explain? |
 
-**$R^2$** runs from 0 to 1: $R^2 = 0.80$ means 80% of the variability in $y$ is
+**R²** runs from 0 to 1: $R^2 = 0.80$ means 80% of the variability in $y$ is
 explained by the model (strong); $R^2 = 0.10$ means most variation is unexplained
 (weak).
 
@@ -109,7 +109,7 @@ squared vertical distance is as small as possible.
 - **"Slope = 0 ⇒ no relationship."** It means no *linear* relationship. A curved
   relationship like $y = x^2$ can have ~0 slope at its center yet be very strong
   ([Chapter 15](15-correlation-causation.md)).
-- **"High $R^2$ ⇒ a good/true model."** $R^2$ measures fit to *this* data; it can
+- **"High R² ⇒ a good/true model."** $R^2$ measures fit to *this* data; it can
   be inflated by overfitting ([Chapter 21](21-bias-variance.md)) and says nothing
   about causality.
 - **"A significant predictor matters."** With enough data a trivially small slope
@@ -139,7 +139,7 @@ Whenever a reviewer sees a regression, they ask:
 2. Are the observations **independent** (no pseudoreplication)?
 3. Is there **confounding** that the model ignores?
 4. Is the effect **size** meaningful, not just the *p*-value?
-5. What is **$R^2$** — how much is actually explained?
+5. What is **R²** — how much is actually explained?
 
 A regression reported as a single coefficient and a star, with no CI, no $R^2$,
 and no assumption check, is an incomplete result.
@@ -165,8 +165,11 @@ information.
 ## ✅ Check Your Understanding
 
 **Q1.** If the slope = 0, what does it mean?
+
 **Q2.** If $R^2 = 0.95$, what does it imply?
+
 **Q3.** Can regression prove causation?
+
 **Q4.** If $x$ increases but $y$ does not systematically change, what happens to
 the slope?
 
@@ -174,33 +177,33 @@ the slope?
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"No effect."*
+> **Q1 — Sample answer:** *"No effect."*
 
-**Assessment — 8/10.** Correct intuition, too vague for scientific writing. Precise
+**Assessment.** Correct intuition, too vague for scientific writing. Precise
 version: *"the expected change in $y$ per unit change in $x$ is zero — there is no
 **linear** association."* And the nuance that earns the other points: a slope of 0
 does **not** rule out a nonlinear relationship (e.g., $y = x^2$ has ~0 slope at
 its center yet a strong relationship).
 
-> **Q2 — Learner:** *"Very good explainability by the independent variable. 95% of
+> **Q2 — Sample answer:** *"Very good explainability by the independent variable. 95% of
 > the variability in y is explained by x."*
 
-**Assessment — 10/10.** Exactly the classical interpretation. Tiny upgrade: "95% of
+**Assessment.** Exactly the classical interpretation. Tiny upgrade: "95% of
 the variance in the outcome is explained by the **linear model** using $x$" — and
 "explained" is model-dependent and does not imply causation.
 
-> **Q3 — Learner:** *"No. It just shows a linear relationship."*
+> **Q3 — Sample answer:** *"No. It just shows a linear relationship."*
 
-**Assessment — 9/10.** Correct. Review-grade phrasing: *"Regression alone does not
+**Assessment.** Correct. Review-grade phrasing: *"Regression alone does not
 establish causality because it does not control for confounding or ensure causal
 identification."*
 
-> **Q4 — Learner:** *"Flat slope, or slope = 0."*
+> **Q4 — Sample answer:** *"Flat slope, or slope = 0."*
 
-**Assessment — 10/10.** Correct — $\beta \approx 0$, no linear predictive
+**Assessment.** Correct — $\beta \approx 0$, no linear predictive
 relationship.
 
-**Examiner's note.** Regression interpretation, $R^2$, slope intuition, and
+**Takeaway.** Regression interpretation, $R^2$, slope intuition, and
 causality awareness are all solid. The two sharpening points: (1) recognize the
 **nonlinear edge case** when slope ≈ 0; (2) tighten word choice — "effect,"
 "explained," and "association" are not interchangeable in a review.
@@ -214,7 +217,7 @@ causality awareness are all solid. The two sharpening points: (1) recognize the
 | **Regression** | Models how $y$ changes with $x$: $y = ax + b$. |
 | **Slope $a$** | Effect size — change in $y$ per unit $x$ (an *average* under noise). |
 | **Least squares** | Best line minimizes the sum of squared residuals. |
-| **$R^2$** | Fraction of variance in $y$ explained by the model (0–1). |
+| **R²** | Fraction of variance in $y$ explained by the model (0–1). |
 | **Not causal** | Regression quantifies association, not cause. |
 | **Slope 0** | No *linear* relationship — nonlinear links may remain. |
 

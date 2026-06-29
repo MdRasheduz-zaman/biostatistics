@@ -164,9 +164,12 @@ with ANOVA's assumptions), not just the **symptom** (wrong test).
 
 **Q1.** Drug vs. placebo, outcome infection status (Yes/No), sample size 500.
 Which test?
+
 **Q2.** Same setup, sample size 8. Which test now?
+
 **Q3.** What is the fundamental difference between ANOVA and chi-square in terms
 of data type?
+
 **Q4.** A paper uses ANOVA to analyze "Virus Present? (Yes/No)." What is wrong with
 that choice?
 
@@ -174,34 +177,33 @@ that choice?
 
 ## 📝 Sample Answers & Assessment
 
-> **Q1 — Learner:** *"Chi-square."* — **10/10.** Large sample ($n = 500$) → expected
+> **Q1 — Sample answer:** *"Chi-square."* — Large sample ($n = 500$) → expected
 counts are comfortably large enough.
 
-> **Q2 — Learner:** *"Fisher's exact test."* — **10/10.** Small sample ($n = 8$) →
+> **Q2 — Sample answer:** *"Fisher's exact test."* — Small sample ($n = 8$) →
 chi-square's approximation breaks; Fisher's exact is valid.
 
-> **Q3 — Learner:** *"ANOVA on a continuous variable, chi-square on categorical."*
+> **Q3 — Sample answer:** *"ANOVA on a continuous variable, chi-square on categorical."*
 
-**Assessment — 8.5/10.** Correct but compressible into something sharper: **ANOVA
+**Assessment.** Correct but compressible into something sharper: **ANOVA
 compares the means of a continuous outcome across groups; chi-square tests
 association between categorical variables via counts.** One works on *numeric
 measurements*, the other on *frequency tables*.
 
-> **Q4 — Learner:** *"Should have used chi-square or Fisher's exact depending on
+> **Q4 — Sample answer:** *"Should have used chi-square or Fisher's exact depending on
 > sample number. Wrong test."*
 
-**Assessment — 9/10.** Right conclusion, but go one level deeper than "wrong
+**Assessment.** Right conclusion, but go one level deeper than "wrong
 test." The real flaw: **treating a binary categorical outcome as if it were a
 continuous variable with a meaningful mean and variance.** ANOVA presumes a
 numeric scale, a meaningful mean, and a variance structure — *Virus = Yes/No* has
 none of these. The precise critique is **"the variable type is incompatible with
 ANOVA's assumptions,"** which *explains* why chi-square/Fisher is the fix.
 
-**Examiner's note.** Test selection is now nearly automatic — a real strength. The
-recurring coaching point across Part IV: state the **reason structure**
-(*variable-type / assumption mismatch*) rather than the **symptom** (*"wrong
-test"*). That habit is exactly what separates a competent analyst from a
-convincing reviewer.
+**Takeaway.** Once test selection becomes nearly automatic, the recurring point
+across Part IV is to state the **reason structure** (*variable-type / assumption
+mismatch*) rather than the **symptom** (*"wrong test"*). That habit is exactly
+what separates a competent analyst from a convincing reviewer.
 
 ---
 
